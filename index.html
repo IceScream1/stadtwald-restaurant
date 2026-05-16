@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0a">
+    <title data-i18n="meta.title">Stadtwald Restaurant & Biergarten – Euskirchen</title>
+    <meta name="description" data-i18n-attr="content" data-i18n="meta.description"
+          content="Stadtwald Restaurant & Biergarten in Euskirchen. Frische Küche, Pizza, Gyros, Burger, Grill, Fisch und Biergarten. Jetzt reservieren: 02251 7845093.">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --bg-main: #0a0a0a;
+            --bg-surface: #141414;
+            --bg-elevated: #1c1c1c;
+            --accent: #d8764e;
+            --accent-soft: rgba(216, 118, 78, 0.12);
+            --text-bright: #ffffff;
+            --text-muted: #8a8a8a;
+            --text-dim: #5a5a5a;
+            --border-color: #222222;
+            --border-soft: #1a1a1a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-bright);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: 90px;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+        img { display: block; max-width: 100%; }
+
+        /* ─── HEADER ───────────────────────────────────────────── */
+        header {
+            background-color: var(--bg-main);
+            padding: 1rem 5% 0.9rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.9rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transform: translateZ(0);
+            will-change: transform;
+        }
+
+        .brand {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .brand-wheat {
+            width: 56px;
+            height: auto;
+            color: var(--accent);
+            display: block;
+            transform: rotate(-30deg);
+            transform-origin: center;
+        }
+
+        .brand-name {
+            font-family: 'DM Serif Text', serif;
+            font-size: 1.3rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-bright);
+            text-align: center;
+            line-height: 1.25;
+        }
+        .brand-name span { color: var(--accent); }
+
+        /* Inline SVG icons — info cards */
+        .info-card .icon svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--accent);
+            fill: none;
+        }
+
+        /* Inline SVG icon — mobile call button */
+        .mobile-call .btn .btn-icon {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            fill: none;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            padding: 4px;
+        }
+
+        nav .tab-link {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.55rem 1.4rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            border-radius: 999px;
+            transition: color 0.25s ease, background-color 0.25s ease;
+            min-height: 38px;
+        }
+
+        nav .tab-link.active {
+            background-color: var(--accent);
+            color: #fff;
+            box-shadow: 0 2px 10px rgba(216, 118, 78, 0.35);
+        }
+        nav .tab-link:not(.active):hover { color: var(--text-bright); }
+
+        /* Language toggle (DE / EN) */
+        .lang-toggle {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            padding: 3px;
+            cursor: pointer;
+            user-select: none;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: border-color 0.2s ease;
+            min-height: 38px;
+        }
+        .lang-toggle:hover { border-color: var(--accent); }
+
+        .lang-toggle .lang-slider {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: calc(50% - 3px);
+            height: calc(100% - 6px);
+            background-color: var(--accent);
+            border-radius: 999px;
+            transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 8px rgba(216, 118, 78, 0.35);
+        }
+        .lang-toggle[data-lang="en"] .lang-slider { transform: translateX(100%); }
+
+        .lang-toggle .lang-option {
+            position: relative;
+            z-index: 1;
+            padding: 0.35rem 0.7rem;
+            color: var(--text-muted);
+            transition: color 0.28s ease;
+            pointer-events: none;
+        }
+        .lang-toggle[data-lang="de"] .lang-option[data-value="de"],
+        .lang-toggle[data-lang="en"] .lang-option[data-value="en"] { color: #fff; }
+
+        /* ─── TAB PANELS ───────────────────────────────────────── */
+        .tab-panel { display: none; animation: fadeIn 0.35s ease; }
+        .tab-panel.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ─── HERO ─────────────────────────────────────────────── */
+        .hero {
+            min-height: 55vh;
+            background:
+                linear-gradient(180deg, rgba(10,10,10,0.0) 0%, rgba(10,10,10,0.0) 60%, rgba(10,10,10,0.95) 100%),
+                url("IMG_8213.jpeg") center / cover no-repeat;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        /* ─── SECTION WRAPPER ──────────────────────────────────── */
+        section.block {
+            padding: 3.5rem 5%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+        }
+
+        h2.section-title {
+            font-family: 'DM Serif Text', serif;
+            font-size: clamp(1.75rem, 5.5vw, 2.5rem);
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .section-text {
+            color: var(--text-muted);
+            font-size: 1rem;
+            max-width: 640px;
+        }
+        .section-text + .section-text { margin-top: 0.9rem; }
+
+        /* ─── ABOUT ─────────────────────────────────────────────── */
+        .about-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.75rem;
+        }
+        .about-tags span {
+            font-size: 0.78rem;
+            letter-spacing: 0.5px;
+            padding: 0.4rem 0.9rem;
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            background-color: var(--bg-surface);
+            color: var(--text-bright);
+        }
+
+        /* ─── INFO CARDS ───────────────────────────────────────── */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .info-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 1.4rem 1.3rem;
+            transition: border-color 0.25s ease, transform 0.2s ease;
+        }
+        .info-card:hover { border-color: var(--accent); }
+
+        .info-card .icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px; height: 38px;
+            border-radius: 10px;
+            background-color: var(--accent-soft);
+            color: var(--accent);
+            margin-bottom: 0.85rem;
+            font-size: 1.1rem;
+        }
+
+        .info-card h3 {
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .info-card .info-body { font-size: 1rem; line-height: 1.55; }
+        .info-card .info-body strong { color: var(--text-bright); font-weight: 600; }
+        .info-card .info-body .row {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.15rem 0;
+        }
+        .info-card .info-link {
+            display: inline-block;
+            margin-top: 0.75rem;
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-weight: 600;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s ease;
+        }
+        .info-card .info-link:hover { border-color: var(--accent); }
+
+        /* ─── FEATURE BLOCK (Biergarten) ───────────────────────── */
+        .feature {
+            margin-top: 2rem;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-surface);
+        }
+        .feature-media {
+            height: 220px;
+            background:
+                linear-gradient(180deg, rgba(0,0,0,0.1), rgba(0,0,0,0.45)),
+                url("IMG_8217.jpeg") center / cover no-repeat;
+        }
+        .feature-body { padding: 1.5rem 1.3rem; }
+        .feature-body h3 {
+            font-family: 'DM Serif Text', serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+        }
+        .feature-body p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* ─── MENU TAB ─────────────────────────────────────────── */
+        .menu-hero {
+            padding: 3rem 5% 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .menu-hero h1 {
+            font-family: 'DM Serif Text', serif;
+            font-size: clamp(2rem, 6vw, 2.8rem);
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+        }
+        .menu-hero p { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* Sticky category pill bar */
+        .category-bar-wrap {
+            position: sticky;
+            top: 92px;
+            z-index: 50;
+            background-color: var(--bg-main);
+            border-bottom: 1px solid var(--border-color);
+        }
+        .category-bar {
+            display: flex;
+            gap: 0.5rem;
+            padding: 0.9rem 5%;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+            scroll-snap-type: x proximity;
+        }
+        .category-bar::-webkit-scrollbar { display: none; }
+
+        .cat-pill {
+            flex-shrink: 0;
+            padding: 0.55rem 1.1rem;
+            min-height: 38px;
+            border-radius: 999px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-surface);
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+            scroll-snap-align: start;
+        }
+        .cat-pill.active {
+            background-color: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+        .cat-pill:not(.active):hover { color: var(--text-bright); border-color: var(--text-dim); }
+
+        .menu-container {
+            padding: 1.5rem 5% 4rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .menu-category { animation: fadeIn 0.3s ease; }
+
+        .category-image {
+            width: 100%;
+            height: 180px;
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 1.25rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+        }
+        .category-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            /* Zoom slightly with the LEFT side anchored — the right edge
+               (and any bottom-right corner watermark) gets clipped by the
+               container's overflow: hidden. */
+            transform: scale(1.08);
+            transform-origin: left center;
+        }
+        @media (min-width: 700px) {
+            .category-image { height: 240px; }
+        }
+
+        .category-heading {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .category-heading h2 {
+            font-family: 'DM Serif Text', serif;
+            font-size: 1.6rem;
+            font-weight: 400;
+            margin-bottom: 0.4rem;
+        }
+        .category-note {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        .menu-item-row {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .menu-item-row:last-child { border-bottom: none; }
+
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 1rem;
+            font-size: 1.02rem;
+        }
+        .item-name { font-weight: 600; color: var(--text-bright); }
+        .item-price { color: var(--accent); font-weight: 700; white-space: nowrap; font-size: 0.98rem; }
+        .menu-item-desc {
+            margin-top: 0.35rem;
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* ─── FOOTER ───────────────────────────────────────────── */
+        footer {
+            background-color: var(--bg-surface);
+            border-top: 1px solid var(--border-color);
+            padding: 2.5rem 5% 2rem;
+            text-align: center;
+        }
+        footer .footer-brand {
+            font-family: 'DM Serif Text', serif;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+        footer .footer-brand span { color: var(--accent); }
+        footer p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.7; }
+        footer a { color: var(--text-muted); }
+        footer a:hover { color: var(--accent); }
+        footer .copy {
+            margin-top: 1.25rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.78rem;
+            color: var(--text-dim);
+        }
+
+        /* ─── MOBILE STICKY CALL BUTTON ────────────────────────── */
+        .mobile-call {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            padding: 0.85rem 5% 1.1rem;
+            background: linear-gradient(to top, var(--bg-main) 65%, rgba(10, 10, 10, 0));
+            z-index: 90;
+            display: flex;
+            justify-content: center;
+        }
+        .mobile-call .btn {
+            width: 100%;
+            max-width: 480px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.95rem 1.5rem;
+            min-height: 48px;
+            border-radius: 999px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            background-color: var(--accent);
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(216, 118, 78, 0.3);
+        }
+
+        /* ─── TABLET (≥ 700px) ─────────────────────────────────── */
+        @media (min-width: 700px) {
+            .info-grid { grid-template-columns: repeat(2, 1fr); }
+            .feature { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; }
+            .feature-media { height: auto; min-height: 260px; }
+            .feature-body { padding: 2rem; }
+        }
+
+        /* ─── DESKTOP (≥ 1024px) ───────────────────────────────── */
+        @media (min-width: 1024px) {
+            header {
+                flex-direction: row;
+                justify-content: space-between;
+                padding: 1.25rem 5%;
+            }
+            .brand { align-items: flex-start; }
+            .brand-wheat { width: 46px; }
+            .brand-name { font-size: 1.5rem; text-align: left; }
+            body { padding-bottom: 0; }
+            .mobile-call { display: none; }
+            .info-grid { grid-template-columns: repeat(3, 1fr); }
+            .hero { min-height: 65vh; }
+            section.block { padding: 5rem 5%; }
+            .category-bar-wrap { top: 74px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            <svg class="brand-wheat" viewBox="0 0 80 56" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <g fill="currentColor">
+                    <!-- central stem -->
+                    <rect x="39" y="18" width="2" height="36" rx="1"/>
+                    <!-- top grain -->
+                    <ellipse cx="40" cy="10" rx="2.6" ry="5.5"/>
+                    <!-- 4 pairs of grains widening downward -->
+                    <ellipse cx="33" cy="18" rx="5"   ry="2.4" transform="rotate(-30 33 18)"/>
+                    <ellipse cx="47" cy="18" rx="5"   ry="2.4" transform="rotate( 30 47 18)"/>
+                    <ellipse cx="30" cy="26" rx="5.5" ry="2.4" transform="rotate(-30 30 26)"/>
+                    <ellipse cx="50" cy="26" rx="5.5" ry="2.4" transform="rotate( 30 50 26)"/>
+                    <ellipse cx="29" cy="34" rx="6"   ry="2.4" transform="rotate(-30 29 34)"/>
+                    <ellipse cx="51" cy="34" rx="6"   ry="2.4" transform="rotate( 30 51 34)"/>
+                    <ellipse cx="30" cy="42" rx="6"   ry="2.4" transform="rotate(-30 30 42)"/>
+                    <ellipse cx="50" cy="42" rx="6"   ry="2.4" transform="rotate( 30 50 42)"/>
+                </g>
+            </svg>
+            <div class="brand-name">Stadt<span>wald</span> Restaurant <span>&amp;</span> Biergarten</div>
+        </div>
+
+        <div class="header-controls">
+            <nav>
+                <ul>
+                    <li><a href="#home" class="tab-link active" data-tab="home" data-i18n="nav.home">Home</a></li>
+                    <li><a href="#menu" class="tab-link" data-tab="menu" data-i18n="nav.menu">Speisekarte</a></li>
+                </ul>
+            </nav>
+
+            <div class="lang-toggle" data-lang="de" role="switch" aria-label="Sprache wechseln" tabindex="0">
+                <span class="lang-slider"></span>
+                <span class="lang-option" data-value="de">DE</span>
+                <span class="lang-option" data-value="en">EN</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ════════════ HOME TAB ════════════ -->
+        <section id="tab-home" class="tab-panel active">
+
+            <div class="hero" role="img" aria-label="Stadtwald Restaurant Schild bei Nacht"></div>
+
+            <section class="block">
+                <span class="eyebrow" data-i18n="about.eyebrow">Über uns</span>
+                <h2 class="section-title" data-i18n="about.title">Frische Küche, gemütliche Atmosphäre.</h2>
+                <p class="section-text" data-i18n="about.p1">Im Stadtwald Restaurant &amp; Biergarten erwartet Sie eine abwechslungsreiche Küche mit Pizza, Gyros, Burger, frischem Fisch und Gerichten vom Grill. Ob für einen entspannten Abend, ein gemütliches Mittagessen oder eine Feier mit Freunden und Familie — bei uns sind Sie genau richtig.</p>
+                <p class="section-text" data-i18n="about.p2">Im Sommer lädt unser Biergarten zum Verweilen ein. Auch kurzfristige Reservierungen sind möglich — rufen Sie uns einfach an.</p>
+
+                <div class="about-tags">
+                    <span>Pizza</span>
+                    <span>Gyros</span>
+                    <span data-i18n="tag.burger">Burger</span>
+                    <span>Grill</span>
+                    <span data-i18n="tag.fish">Fisch</span>
+                    <span data-i18n="tag.biergarten">Biergarten</span>
+                </div>
+            </section>
+
+            <section class="block" id="info">
+                <span class="eyebrow" data-i18n="info.eyebrow">Besuchen Sie uns</span>
+                <h2 class="section-title" data-i18n="info.title">Öffnungszeiten &amp; Kontakt</h2>
+
+                <div class="info-grid">
+
+                    <div class="info-card">
+                        <div class="icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="12" r="9"/>
+                                <path d="M12 7 V12 L15 14"/>
+                            </svg>
+                        </div>
+                        <h3 data-i18n="info.hours">Öffnungszeiten</h3>
+                        <div class="info-body">
+                            <div class="row"><span data-i18n="info.days.mosa">Mo – Sa</span><strong>11:30 – 23:00</strong></div>
+                            <div class="row"><span data-i18n="info.days.so">Sonntag</span><strong>12:00 – 22:00</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 22s8-7.5 8-13a8 8 0 1 0-16 0c0 5.5 8 13 8 13z"/>
+                                <circle cx="12" cy="10" r="2.5"/>
+                            </svg>
+                        </div>
+                        <h3 data-i18n="info.address">Adresse</h3>
+                        <div class="info-body">
+                            <strong>Münstereifeler Straße 150</strong><br>
+                            53879 Euskirchen
+                        </div>
+                        <a class="info-link"
+                           href="https://www.google.com/maps/search/?api=1&query=M%C3%BCnstereifeler+Stra%C3%9Fe+150%2C+53879+Euskirchen"
+                           target="_blank" rel="noopener" data-i18n="info.map">Auf Karte ansehen →</a>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                            </svg>
+                        </div>
+                        <h3 data-i18n="info.contact">Kontakt &amp; Reservierung</h3>
+                        <div class="info-body">
+                            <strong>02251 7845093</strong>
+                        </div>
+                        <a class="info-link" href="tel:+4922517845093" data-i18n="info.call">Jetzt anrufen →</a>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="block">
+                <span class="eyebrow" data-i18n="biergarten.eyebrow">Im Sommer</span>
+                <h2 class="section-title" data-i18n="biergarten.title">Unser Biergarten.</h2>
+                <p class="section-text" data-i18n="biergarten.text">An warmen Tagen wird unser Biergarten zum Lieblingsort unserer Gäste — frische Luft, kühle Getränke und gute Gesellschaft. Reservieren Sie rechtzeitig für Gruppen, Feiern oder Events.</p>
+
+                <div class="feature">
+                    <div class="feature-media" role="img" aria-label="Eingang des Stadtwald Restaurants am Abend"></div>
+                    <div class="feature-body">
+                        <h3 data-i18n="biergarten.events.title">Auch für Feiern &amp; Events</h3>
+                        <p data-i18n="biergarten.events.text">Ob Geburtstag, Familienfeier oder kleines Firmenevent — sprechen Sie uns an, wir finden gemeinsam den passenden Rahmen.</p>
+                        <a class="info-link" href="tel:+4922517845093" data-i18n="biergarten.events.cta">Anfrage stellen →</a>
+                    </div>
+                </div>
+            </section>
+
+        </section>
+
+        <!-- ════════════ MENU TAB ════════════ -->
+        <section id="tab-menu" class="tab-panel">
+
+            <div class="menu-hero">
+                <h1 data-i18n="menu.title">Speisekarte</h1>
+                <p data-i18n="menu.subtitle">Wählen Sie eine Kategorie</p>
+            </div>
+
+            <div class="category-bar-wrap">
+                <div class="category-bar" id="category-bar" role="tablist" aria-label="Menükategorien"></div>
+            </div>
+
+            <div class="menu-container" id="menu-content"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-brand">Stadt<span>wald</span> Restaurant <span>&amp;</span> Biergarten</div>
+        <p>
+            Münstereifeler Straße 150, 53879 Euskirchen<br>
+            <a href="tel:+4922517845093">02251 7845093</a>
+        </p>
+        <p data-i18n="footer.hours">Mo – Sa: 11:30 – 23:00 &nbsp;·&nbsp; So: 12:00 – 22:00</p>
+        <div class="copy">© <span id="year"></span> Stadtwald Restaurant &amp; Biergarten</div>
+    </footer>
+
+    <div class="mobile-call">
+        <a href="tel:+4922517845093" class="btn">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span data-i18n="cta.call">Anrufen &amp; Reservieren</span>
+        </a>
+    </div>
+
+    <script>
+        // ─── UI TRANSLATIONS (no menu items — those live in `menu`) ────
+        const translations = {
+            de: {
+                "meta.title": "Stadtwald Restaurant & Biergarten – Euskirchen",
+                "meta.description": "Stadtwald Restaurant & Biergarten in Euskirchen. Frische Küche, Pizza, Gyros, Burger, Grill, Fisch und Biergarten. Jetzt reservieren: 02251 7845093.",
+                "nav.home": "Home",
+                "nav.menu": "Speisekarte",
+                "about.eyebrow": "Über uns",
+                "about.title": "Frische Küche, gemütliche Atmosphäre.",
+                "about.p1": "Im Stadtwald Restaurant & Biergarten erwartet Sie eine abwechslungsreiche Küche mit Pizza, Gyros, Burger, frischem Fisch und Gerichten vom Grill. Ob für einen entspannten Abend, ein gemütliches Mittagessen oder eine Feier mit Freunden und Familie — bei uns sind Sie genau richtig.",
+                "about.p2": "Im Sommer lädt unser Biergarten zum Verweilen ein. Auch kurzfristige Reservierungen sind möglich — rufen Sie uns einfach an.",
+                "tag.burger": "Burger",
+                "tag.fish": "Fisch",
+                "tag.biergarten": "Biergarten",
+                "info.eyebrow": "Besuchen Sie uns",
+                "info.title": "Öffnungszeiten & Kontakt",
+                "info.hours": "Öffnungszeiten",
+                "info.days.mosa": "Mo – Sa",
+                "info.days.so": "Sonntag",
+                "info.address": "Adresse",
+                "info.map": "Auf Karte ansehen →",
+                "info.contact": "Kontakt & Reservierung",
+                "info.call": "Jetzt anrufen →",
+                "biergarten.eyebrow": "Im Sommer",
+                "biergarten.title": "Unser Biergarten.",
+                "biergarten.text": "An warmen Tagen wird unser Biergarten zum Lieblingsort unserer Gäste — frische Luft, kühle Getränke und gute Gesellschaft. Reservieren Sie rechtzeitig für Gruppen, Feiern oder Events.",
+                "biergarten.events.title": "Auch für Feiern & Events",
+                "biergarten.events.text": "Ob Geburtstag, Familienfeier oder kleines Firmenevent — sprechen Sie uns an, wir finden gemeinsam den passenden Rahmen.",
+                "biergarten.events.cta": "Anfrage stellen →",
+                "menu.title": "Speisekarte",
+                "menu.subtitle": "Wählen Sie eine Kategorie",
+                "footer.hours": "Mo – Sa: 11:30 – 23:00  ·  So: 12:00 – 22:00",
+                "cta.call": "Anrufen & Reservieren"
+            },
+            en: {
+                "meta.title": "Stadtwald Restaurant & Beer Garden – Euskirchen",
+                "meta.description": "Stadtwald Restaurant & Beer Garden in Euskirchen. Fresh cuisine, pizza, gyros, burgers, grill, fish and a beer garden. Reserve now: 02251 7845093.",
+                "nav.home": "Home",
+                "nav.menu": "Menu",
+                "about.eyebrow": "About us",
+                "about.title": "Fresh cuisine, cozy atmosphere.",
+                "about.p1": "At Stadtwald Restaurant & Beer Garden you'll find a varied menu with pizza, gyros, burgers, fresh fish and grilled dishes. Whether for a relaxed evening, a cozy lunch, or a celebration with friends and family — you're in the right place.",
+                "about.p2": "In summer our beer garden invites you to linger. Short-notice reservations are also possible — just give us a call.",
+                "tag.burger": "Burgers",
+                "tag.fish": "Fish",
+                "tag.biergarten": "Beer Garden",
+                "info.eyebrow": "Visit us",
+                "info.title": "Hours & Contact",
+                "info.hours": "Opening Hours",
+                "info.days.mosa": "Mon – Sat",
+                "info.days.so": "Sunday",
+                "info.address": "Address",
+                "info.map": "View on map →",
+                "info.contact": "Contact & Reservation",
+                "info.call": "Call now →",
+                "biergarten.eyebrow": "In summer",
+                "biergarten.title": "Our Beer Garden.",
+                "biergarten.text": "On warm days our beer garden becomes our guests' favorite spot — fresh air, cold drinks, and good company. Reserve in advance for groups, celebrations or events.",
+                "biergarten.events.title": "For celebrations & events",
+                "biergarten.events.text": "Whether it's a birthday, family celebration or small company event — get in touch and we'll find the right setting together.",
+                "biergarten.events.cta": "Send inquiry →",
+                "menu.title": "Menu",
+                "menu.subtitle": "Choose a category",
+                "footer.hours": "Mon – Sat: 11:30 – 23:00  ·  Sun: 12:00 – 22:00",
+                "cta.call": "Call & Reserve"
+            }
+        };
+
+        // ─── MENU DATA ──────────────────────────────────────────
+        // Item names & descriptions stay in German (proper names).
+        // Only category labels and section notes translate.
+        const menu = [
+            {
+                key: "salate",
+                label: { de: "Salate", en: "Salads" },
+                items: [
+                    { name: { de: "Gemischter Salat", en: "Mixed Salad" }, price: "7,90 €" },
+                    { name: { de: "Beilagen Salat", en: "Side Salad" }, price: "4,50 €" },
+                    { name: { de: "Caesar Salat", en: "Caesar Salad" }, desc: { de: "Hähnchenbrust, Romanasalat, Tomaten, Parmesan, Caesar-Dressing", en: "Chicken breast, romaine, tomatoes, parmesan, Caesar dressing" }, price: "12,90 €" },
+                    { name: { de: "Thunfisch Salat", en: "Tuna Salad" }, desc: { de: "Salat, Thunfisch, Tomaten, Gurken, Mais, Zwiebeln, Ei", en: "Lettuce, tuna, tomatoes, cucumbers, corn, onions, egg" }, price: "12,90 €" },
+                    { name: { de: "Griechischer Salat", en: "Greek Salad" }, desc: { de: "Tomaten, Gurken, Zwiebeln, Oliven, Peperoni, Paprika, Feta", en: "Tomatoes, cucumbers, onions, olives, peppers, bell pepper, feta" }, price: "8,90 €" },
+                    { name: { de: "Gyros Salat", en: "Gyros Salad" }, desc: { de: "Gyrosfleisch, Tomaten, Gurken, Feta, Zwiebeln, Paprika, Tzatziki", en: "Gyros meat, tomatoes, cucumbers, feta, onions, bell pepper, tzatziki" }, price: "13,50 €" },
+                    { name: { de: "Halloumi Salat", en: "Halloumi Salad" }, desc: { de: "Tomaten, Gurken, Salat, Walnüsse, Granatapfelkerne, gegrillter Halloumi", en: "Tomatoes, cucumbers, lettuce, walnuts, pomegranate seeds, grilled halloumi" }, price: "14,50 €" },
+                    { name: { de: "Lachs Salat", en: "Salmon Salad" }, desc: { de: "Salat, Mozzarella, Räucherlachs, Rucola, Gurken, Tomaten, Zwiebeln, Zitrone", en: "Lettuce, mozzarella, smoked salmon, arugula, cucumbers, tomatoes, onions, lemon" }, price: "16,50 €" },
+                    { name: { de: "Fitness Salat", en: "Fitness Salad" }, desc: { de: "Hähnchenbrustfilet, Salat, Gurken, Möhren, Rote Bete, Zwiebeln, Mais, Oliven, Paprika, Brokkoli, Champignons", en: "Chicken breast fillet, lettuce, cucumbers, carrots, beetroot, onions, corn, olives, bell pepper, broccoli, mushrooms" }, price: "13,90 €" },
+                    { name: "Seafood Deluxe", desc: { de: "Meeresfrüchte, Muscheln, Salat, Cherrytomaten, Avocado, Gurken", en: "Seafood, mussels, lettuce, cherry tomatoes, avocado, cucumbers" }, price: "15,90 €" },
+                    { name: "Fitness Bowl Crispy", desc: { de: "Knackiger Blattsalat mit gebratener Hähnchenbrust im knusprigen Kornermantel, geröstetem Sesam, Gemüse, Gartenkresse", en: "Crispy leaf salad with fried chicken breast in a crunchy grain coating, roasted sesame, vegetables, garden cress" }, price: "14,90 €" },
+                    { name: { de: "Oktopus Salat", en: "Octopus Salad" }, desc: { de: "Polypenfisch mit Olivenöl, Essig, Zwiebeln und Paprika", en: "Octopus with olive oil, vinegar, onions and bell pepper" }, price: "12,50 €" },
+                    { name: { de: "Erdbeeren Burrata Salat", en: "Strawberry Burrata Salad" }, desc: { de: "Rucola, grüner Spargel, Burrata, Erdbeeren, Granatapfelkerne, Zitrone, Olivenöl, Balsamico", en: "Arugula, green asparagus, burrata, strawberries, pomegranate seeds, lemon, olive oil, balsamic" }, price: "14,50 €" }
+                ]
+            },
+            {
+                key: "kinder",
+                label: { de: "Kindergerichte", en: "Kids" },
+                items: [
+                    { name: "Kiddy Box", desc: { de: "4 Chicken Nuggets, Pommes, Spielzeug, Luftballon, Lutscher & Getränk", en: "4 chicken nuggets, fries, toy, balloon, lollipop & drink" }, price: "8,90 €" },
+                    { name: { de: "Mickey Mouse Teller", en: "Mickey Mouse Plate" }, desc: { de: "5 Chicken Nuggets, Pommes, Ketchup & Mayo", en: "5 chicken nuggets, fries, ketchup & mayo" }, price: "7,50 €" },
+                    { name: { de: "Spaghetti Pinocchio Teller", en: "Spaghetti Pinocchio Plate" }, desc: "Spaghetti Bolognese", price: "7,50 €" },
+                    { name: { de: "Kinder Cheeseburger", en: "Kids Cheeseburger" }, desc: { de: "Rindfleisch, Salat, Gurken, Tomaten, Zwiebeln, Sauce, Cheddarkäse & Capri-Sonne, Pommes", en: "Beef, lettuce, cucumbers, tomatoes, onions, sauce, cheddar & Capri-Sun, fries" }, price: "8,00 €" },
+                    { name: { de: "Kinder Hamburger", en: "Kids Hamburger" }, desc: { de: "Rindfleisch, Salat, Gurken, Tomaten, Zwiebeln, Sauce & Capri-Sonne, Pommes", en: "Beef, lettuce, cucumbers, tomatoes, onions, sauce & Capri-Sun, fries" }, price: "7,90 €" }
+                ]
+            },
+            {
+                key: "nudeln",
+                label: { de: "Nudelgerichte", en: "Pasta" },
+                items: [
+                    { name: "Spaghetti Stadtwald", desc: { de: "Mit Hummercreme nach Art des Hauses", en: "With lobster cream, house style" }, price: "12,50 €" },
+                    { name: "Spaghetti Bolognese", desc: { de: "Mit Hackfleischsauce", en: "With minced meat sauce" }, price: "11,50 €" },
+                    { name: "Spaghetti Carbonara", desc: { de: "Mit Speck, Ei und Sahne", en: "With bacon, egg and cream" }, price: "11,50 €" },
+                    { name: "Spaghetti Napoletana", desc: { de: "Mit Tomatensauce", en: "With tomato sauce" }, price: "10,00 €" },
+                    { name: "Spaghetti con Salsa di Verdure", desc: { de: "Mit Gemüse, Sauce und Pfifferlingen", en: "With vegetables, sauce and chanterelles" }, price: "12,90 €" },
+                    { name: "Spaghetti ai Frutti di Mare", desc: { de: "Mit Meeresfrüchten", en: "With seafood" }, price: "12,90 €" },
+                    { name: "Spaghetti Della Casa", desc: { de: "Mit Muscheln und Lachs", en: "With mussels and salmon" }, price: "14,90 €" },
+                    { name: "Penne Stadtwald", desc: { de: "Mit Pfifferlingen nach Art des Hauses", en: "With chanterelles, house style" }, price: "12,90 €" },
+                    { name: "Penne Quattro Formaggi", desc: { de: "Mit vier Käsesorten", en: "With four cheeses" }, price: "13,90 €" },
+                    { name: "Tortellini con Pollo", desc: { de: "Hähnchen, Zucchini, Zwiebeln, Sahnesauce", en: "Chicken, zucchini, onions, cream sauce" }, price: "12,90 €" },
+                    { name: "Tortellini Stadtwald", desc: { de: "Mit Pfifferlingen nach Art des Hauses", en: "With chanterelles, house style" }, price: "13,90 €" },
+                    { name: { de: "Tortellini mit Spinat", en: "Tortellini with Spinach" }, desc: { de: "Mit Special Sauce", en: "With special sauce" }, price: "12,50 €" }
+                ]
+            },
+            {
+                key: "burger",
+                label: { de: "Burger", en: "Burgers" },
+                note: {
+                    de: "Alle Burger werden mit Pommes serviert.",
+                    en: "All burgers are served with fries."
+                },
+                items: [
+                    { name: "Funghi Burger", desc: { de: "180 g Rindfleisch, gebratene Champignons, Cheddar, karamellisierte Zwiebeln, Salat, Tomate, Knoblauch, Aioli", en: "180 g beef, fried mushrooms, cheddar, caramelized onions, lettuce, tomato, garlic, aioli" }, price: "13,50 €" },
+                    { name: "Funghi Burger Bacon", desc: { de: "180 g Rindfleisch, gebratene Champignons, Cheddar, karamellisierte Zwiebeln, Salat, Tomate, Knoblauch, Aioli, Bacon", en: "180 g beef, fried mushrooms, cheddar, caramelized onions, lettuce, tomato, garlic, aioli, bacon" }, price: "13,90 €" },
+                    { name: "Cheeseburger Classic", desc: { de: "180 g Rindfleisch, Cheddar, Salat, Tomaten, Gewürzgurken, Zwiebeln, Burger Sauce", en: "180 g beef, cheddar, lettuce, tomatoes, pickles, onions, burger sauce" }, price: "12,90 €" },
+                    { name: "Chili Cheeseburger", desc: { de: "180 g Rindfleisch, Cheddar, Chili Sauce, Jalapeños, Tomaten, Zwiebeln, Salat, Burger Sauce", en: "180 g beef, cheddar, chili sauce, jalapeños, tomatoes, onions, lettuce, burger sauce" }, price: "13,50 €" },
+                    { name: "Kevin Bacon Burger", desc: { de: "180 g Rindfleisch, Bacon, Cheddar, Röstzwiebeln, Salat, Tomaten, Burger Sauce", en: "180 g beef, bacon, cheddar, fried onions, lettuce, tomatoes, burger sauce" }, price: "13,90 €" },
+                    { name: "All American Burger", desc: { de: "180 g Rindfleisch, Cheddar Käse, Spiegelei, Bacon, Salat, Gurken, Tomaten, Burger Sauce", en: "180 g beef, cheddar cheese, fried egg, bacon, lettuce, cucumbers, tomatoes, burger sauce" }, price: "13,90 €" },
+                    { name: "Crispy Chicken Burger", desc: { de: "135 g Hähnchenbrust in Cornflakes paniert, Cheddar, Tomaten, Zwiebeln, Gurken, Salat, Burger Sauce", en: "135 g chicken breast breaded in cornflakes, cheddar, tomatoes, onions, cucumbers, lettuce, burger sauce" }, price: "10,50 €" },
+                    { name: "BBQ Cheeseburger", desc: { de: "180 g Rindfleisch, Cheddar, Salat, Gurken, Tomaten, Röstzwiebeln, Bacon, BBQ Sauce", en: "180 g beef, cheddar, lettuce, cucumbers, tomatoes, fried onions, bacon, BBQ sauce" }, price: "12,90 €" },
+                    { name: "Hamburger", desc: { de: "180 g Rindfleisch, Gurken, Tomaten, Zwiebeln, Burger Sauce", en: "180 g beef, cucumbers, tomatoes, onions, burger sauce" }, price: "10,90 €" }
+                ]
+            },
+            {
+                key: "pizza",
+                label: { de: "Pizza", en: "Pizza" },
+                note: {
+                    de: "Alle Pizzen werden mit Tomatensauce, Gouda und feinem Mozzarella zubereitet. Preise: 30 cm / 40 cm.",
+                    en: "All pizzas are made with tomato sauce, Gouda and fine mozzarella. Prices: 30 cm / 40 cm."
+                },
+                items: [
+                    { name: "Pizza Margherita", price: "8,50 € / 15,50 €" },
+                    { name: "Pizza Salami", price: "9,50 € / 15,50 €" },
+                    { name: { de: "Pizza Thunfisch & Zwiebeln", en: "Pizza Tuna & Onions" }, price: "9,50 € / 15,50 €" },
+                    { name: "Pizza Prosciutto", price: "9,50 € / 15,50 €" },
+                    { name: "Gyros Pizza", price: "10,00 € / 17,00 €" },
+                    { name: "Pizza Vegetaria", price: "10,00 € / 16,00 €" },
+                    { name: "Pizza Spinaci", price: "9,50 € / 15,50 €" },
+                    { name: "Pizza Broccoli", price: "9,50 € / 15,50 €" },
+                    { name: "Pizza Hawaii", price: "10,00 € / 16,00 €" },
+                    { name: "Pizza Assorti", price: "13,00 € / 19,50 €" },
+                    { name: "Pizza Sucuk", price: "10,00 € / 16,00 €" },
+                    { name: "Pizza Bolognese", desc: { de: "Mit Hackfleisch", en: "With minced meat" }, price: "11,50 € / 17,50 €" },
+                    { name: "Pizza Spaghetti Bolognese", price: "11,50 € / 17,50 €" },
+                    { name: "Pizza Milano", desc: { de: "Champignons & Schinken", en: "Mushrooms & ham" }, price: "10,50 € / 17,50 €" },
+                    { name: "Pizza Diavolo", desc: { de: "Schinken & Salami, scharfe Peperoni", en: "Ham & salami, spicy peppers" }, price: "10,00 € / 17,00 €" },
+                    { name: "Pizza Della Casa", desc: { de: "Hähnchenfleisch", en: "Chicken" }, price: "11,50 € / 18,50 €" },
+                    { name: { de: "Pizza Lachs", en: "Pizza Salmon" }, desc: { de: "Lachs, Kapern, Dill & Spinat", en: "Salmon, capers, dill & spinach" }, price: "12,00 € / 20,00 €" },
+                    { name: "Pizza Venezia", desc: { de: "Scampi, Garnelen, Muscheln, Meeresfrüchte", en: "Scampi, prawns, mussels, seafood" }, price: "13,50 € / 20,50 €" },
+                    { name: "Pizza BBQ", desc: { de: "Hähnchen, Zwiebeln & BBQ-Sauce", en: "Chicken, onions & BBQ sauce" }, price: "11,50 € / 18,50 €" },
+                    { name: "Pizza Scampi", desc: { de: "Mit Knoblauch", en: "With garlic" }, price: "12,50 € / 18,50 €" },
+                    { name: "Pizza Burrata", desc: { de: "Tomaten, Rucola & Burrata", en: "Tomatoes, arugula & burrata" }, price: "12,50 € / 18,50 €" }
+                ]
+            },
+            {
+                key: "ueberbacken",
+                label: { de: "Überbackenes", en: "Baked" },
+                items: [
+                    { name: { de: "Gemüsegratin", en: "Vegetable Gratin" }, desc: { de: "Spinat, Brokkoli, Blumenkohl und Tomaten in Sahnesauce", en: "Spinach, broccoli, cauliflower and tomatoes in cream sauce" }, price: "10,90 €" },
+                    { name: { de: "Gyros überbacken", en: "Baked Gyros" }, desc: { de: "Mit Metaxasauce und Käse", en: "With Metaxa sauce and cheese" }, price: "13,90 €" },
+                    { name: "Parmigiana di Patate", desc: { de: "Kartoffelgratin mit Hollandaise-Sauce und Käse überbacken", en: "Potato gratin baked with hollandaise sauce and cheese" }, price: "10,90 €" },
+                    { name: "Verdure Gratinate", desc: { de: "Gemüse mit frischen Tomaten, Basilikum und Käse überbacken", en: "Vegetables baked with fresh tomatoes, basil and cheese" }, price: "10,90 €" },
+                    { name: { de: "Muscheln überbacken", en: "Baked Mussels" }, desc: { de: "Mit Special Sauce, Käse und Zitrone", en: "With special sauce, cheese and lemon" }, price: "15,90 €" },
+                    { name: { de: "Kartoffelauflauf mit Hähnchen", en: "Potato Casserole with Chicken" }, desc: { de: "Mit Frischkäse und Paprika", en: "With cream cheese and bell pepper" }, price: "13,90 €" },
+                    { name: "Funghi alla Trentina", desc: { de: "Champignons mit Schinken, Sahne und Käse überbacken", en: "Mushrooms baked with ham, cream and cheese" }, price: "12,90 €" },
+                    { name: "Parmigiana di Fagioli Verde", desc: { de: "Grüne Bohnen mit Speck, Tomaten, Basilikum und Mozzarella überbacken", en: "Green beans baked with bacon, tomatoes, basil and mozzarella" }, price: "13,50 €" }
+                ]
+            },
+            {
+                key: "grill",
+                label: { de: "Grill-Spezialitäten", en: "Grill" },
+                items: [
+                    { name: { de: "Lamm Kotelett", en: "Lamb Chops" }, desc: { de: "Mit Kartoffeln, Gemüse, Salat und Brot, Tzatziki", en: "With potatoes, vegetables, salad and bread, tzatziki" }, price: "23,90 €" },
+                    { name: { de: "Grill Teller", en: "Grill Plate" }, desc: { de: "Rindfleisch, Hähnchenfleisch, Lammfleisch, gegrilltes Gemüse, Sauce, Brot, Reis oder Kartoffeln", en: "Beef, chicken, lamb, grilled vegetables, sauce, bread, rice or potatoes" }, price: "25,90 €" },
+                    { name: { de: "Grill Teller für 2 Personen", en: "Grill Plate for 2" }, desc: { de: "Rindfleisch, Hähnchenfleisch, Lammfleisch, Schweinefleisch, gegrilltes Gemüse, Specialsauce, Brot, Reis oder Kartoffeln, Tzatziki", en: "Beef, chicken, lamb, pork, grilled vegetables, special sauce, bread, rice or potatoes, tzatziki" }, price: "48,90 €" },
+                    { name: "Rumpsteak 200 g", desc: { de: "Mit Ofenkartoffel und Sauerrahm", en: "With baked potato and sour cream" }, price: "19,90 €" },
+                    { name: "Rumpsteak 300 g", desc: { de: "Mit Ofenkartoffel und Sauerrahm", en: "With baked potato and sour cream" }, price: "25,90 €" },
+                    { name: { de: "Schweinenacken", en: "Pork Neck" }, desc: { de: "In Sauce, Knoblauchkartoffeln und Salat", en: "In sauce, garlic potatoes and salad" }, price: "12,50 €" },
+                    { name: "Spare Ribs", desc: { de: "Mit BBQ Sauce, Kartoffeln, gegrilltem Gemüse, Salat und Brot", en: "With BBQ sauce, potatoes, grilled vegetables, salad and bread" }, price: "17,50 €" },
+                    { name: { de: "Gegrilltes Gemüse", en: "Grilled Vegetables" }, price: "10,90 €" },
+                    { name: "Souvlaki-Schaschlik", desc: { de: "Putenfleisch, Knoblauchkartoffeln, Salat, Brot", en: "Turkey, garlic potatoes, salad, bread" }, price: "15,90 €" },
+                    { name: "Schaschlik Special Stadtwald", desc: { de: "Mit Schweinefleisch, Zwiebeln, Brot, Salat und Kartoffeln", en: "With pork, onions, bread, salad and potatoes" }, price: "16,50 €" },
+                    { name: { de: "Leber vom Rind", en: "Beef Liver" }, desc: { de: "Mit Röstzwiebeln, Pommes oder Knoblauchkartoffeln und Salat", en: "With fried onions, fries or garlic potatoes and salad" }, price: "15,50 €" },
+                    { name: { de: "Lamm-Filet", en: "Lamb Fillet" }, desc: { de: "Mit Pfifferlingen und Weißwein auf Feldsalat", en: "With chanterelles and white wine on lamb's lettuce" }, price: "28,90 €" }
+                ]
+            },
+            {
+                key: "gyros",
+                label: { de: "Gyros", en: "Gyros" },
+                items: [
+                    { name: { de: "Gyros mit Tzatziki", en: "Gyros with Tzatziki" }, desc: { de: "Geschnetzeltes Schweinefleisch mit Knoblauchkartoffeln und Salat", en: "Sliced pork with garlic potatoes and salad" }, price: "15,50 €" },
+                    { name: { de: "Gyros mit Holländischem Käse überbacken", en: "Gyros baked with Dutch Cheese" }, desc: { de: "In Metaxasauce, dazu Knoblauchkartoffeln und Salat", en: "In Metaxa sauce, with garlic potatoes and salad" }, price: "16,50 €" },
+                    { name: { de: "Gyros mit Schafskäse überbacken", en: "Gyros baked with Feta" }, desc: { de: "In Metaxasauce, dazu Knoblauchkartoffeln und Salat", en: "In Metaxa sauce, with garlic potatoes and salad" }, price: "17,90 €" },
+                    { name: { de: "Gyros Pfännchen", en: "Gyros Skillet" }, desc: { de: "Schweinefleisch in der Pfanne mit Metaxasauce, Knoblauchkartoffeln und Salat", en: "Pork in the pan with Metaxa sauce, garlic potatoes and salad" }, price: "16,50 €" },
+                    { name: { de: "Gyros mit Champignons", en: "Gyros with Mushrooms" }, desc: { de: "Champignons, Zwiebeln, Tzatziki, Knoblauchkartoffeln und Salat", en: "Mushrooms, onions, tzatziki, garlic potatoes and salad" }, price: "17,50 €" }
+                ]
+            },
+            {
+                key: "schnitzel",
+                label: { de: "Schnitzel & Medaillons", en: "Schnitzel & Medallions" },
+                note: {
+                    de: "Alle Gerichte werden mit Pommes, Reis oder Knoblauchkartoffeln serviert.",
+                    en: "All dishes are served with fries, rice, or garlic potatoes."
+                },
+                items: [
+                    { name: { de: "Schnitzel Wiener Art", en: "Schnitzel Viennese Style" }, desc: { de: "Schweineschnitzel, Pommes oder Knoblauchkartoffeln, Salat", en: "Pork schnitzel, fries or garlic potatoes, salad" }, price: "12,50 €" },
+                    { name: { de: "Jägerschnitzel", en: "Hunter's Schnitzel" }, desc: { de: "Schweineschnitzel mit Jägersoße", en: "Pork schnitzel with hunter's sauce" }, price: "13,50 €" },
+                    { name: "Zigeunerschnitzel", desc: { de: "Schweineschnitzel, Zwiebeln, Paprika", en: "Pork schnitzel, onions, bell pepper" }, price: "12,90 €" },
+                    { name: { de: "Pfefferschnitzel", en: "Pepper Schnitzel" }, desc: { de: "Schweineschnitzel mit grüner Pfeffersauce", en: "Pork schnitzel with green pepper sauce" }, price: "13,50 €" },
+                    { name: { de: "Rahmschnitzel", en: "Cream Schnitzel" }, desc: { de: "Schweinefleisch in Rahmsauce mit Champignons", en: "Pork in cream sauce with mushrooms" }, price: "13,50 €" },
+                    { name: "Schnitzel Venezia", desc: { de: "Mit Krabben und Champignons, scharf, Rosesauce", en: "With shrimp and mushrooms, spicy, rosé sauce" }, price: "13,00 €" },
+                    { name: "Schnitzel Rustica", desc: { de: "Mit Paprika, Champignons und Zwiebeln, Rosesauce", en: "With bell pepper, mushrooms and onions, rosé sauce" }, price: "12,50 €" },
+                    { name: "Schnitzel Bismarck", desc: { de: "Schinken, Spargel, Weißwein-Sauce", en: "Ham, asparagus, white wine sauce" }, price: "13,90 €" },
+                    { name: "Stadtwald Medaillons", desc: { de: "Mit Pfifferlingen und Möhren in feiner Rahmsauce", en: "With chanterelles and carrots in fine cream sauce" }, price: "19,50 €" },
+                    { name: "Medallion con i Pielli", desc: { de: "Mit Erbsen, Pilzen und Spargel in Currysauce", en: "With peas, mushrooms and asparagus in curry sauce" }, price: "18,50 €" }
+                ]
+            },
+            {
+                key: "ofenkartoffeln",
+                label: { de: "Gefüllte Ofenkartoffeln", en: "Baked Potatoes" },
+                items: [
+                    { name: { de: "Gefüllte Ofenkartoffel mit Hähnchen", en: "Filled Baked Potato with Chicken" }, desc: { de: "Mit gebratenem Hähnchen, Champignons, Paprika, Zwiebeln, Salat, Brot und Sauce", en: "With fried chicken, mushrooms, bell pepper, onions, salad, bread and sauce" }, price: "13,50 €" },
+                    { name: { de: "Gefüllte Ofenkartoffel mit Rind", en: "Filled Baked Potato with Beef" }, desc: { de: "Mit gebratenen Champignons, Paprika, Zwiebeln, Sauce, Salat und Brot", en: "With fried mushrooms, bell pepper, onions, sauce, salad and bread" }, price: "15,50 €" }
+                ]
+            },
+            {
+                key: "fisch",
+                label: { de: "Fisch", en: "Fish" },
+                items: [
+                    { name: { de: "Gegrillte Dorade", en: "Grilled Sea Bream" }, desc: { de: "Mit grünem Spargel, Kartoffeln, Zitrone und Salat", en: "With green asparagus, potatoes, lemon and salad" }, price: "23,90 €" },
+                    { name: { de: "Lachsfilet", en: "Salmon Fillet" }, desc: { de: "Mit Kartoffeln, grünem Spargel, Zitrone, Salat und Hollandaise-Sauce", en: "With potatoes, green asparagus, lemon, salad and hollandaise sauce" }, price: "18,90 €" },
+                    { name: { de: "Lachsfilet mit Tortellini", en: "Salmon Fillet with Tortellini" }, desc: { de: "Mit Spinat und Special Sauce", en: "With spinach and special sauce" }, price: "16,50 €" },
+                    { name: "Calamari", desc: { de: "Gegrillter Tintenfisch mit Special-Sauce, Knoblauchkartoffeln oder Pommes, Salat", en: "Grilled squid with special sauce, garlic potatoes or fries, salad" }, price: "19,50 €" },
+                    { name: { de: "Meeresfrüchteplatte XXL", en: "Seafood Platter XXL" }, desc: { de: "Gegrillter Tintenfisch, Garnelen, Oktopus, Muscheln, Pommes oder Knoblauchkartoffeln, Salat und Zitrone", en: "Grilled squid, prawns, octopus, mussels, fries or garlic potatoes, salad and lemon" }, price: "59,00 €" }
+                ]
+            },
+            {
+                key: "beilagen",
+                label: { de: "Beilagen", en: "Sides" },
+                items: [
+                    { name: { de: "Pommes", en: "Fries" }, price: "4,60 €" },
+                    { name: { de: "Kroketten", en: "Croquettes" }, price: "4,50 €" },
+                    { name: { de: "Kartoffelecken", en: "Potato Wedges" }, price: "5,50 €" },
+                    { name: { de: "Reis", en: "Rice" }, price: "4,90 €" },
+                    { name: { de: "Knoblauchkartoffeln", en: "Garlic Potatoes" }, price: "4,50 €" },
+                    { name: "Mayonnaise", price: "0,60 €" },
+                    { name: "Ketchup", price: "0,60 €" }
+                ]
+            },
+            {
+                key: "dessert",
+                label: { de: "Dessert & Eis", en: "Desserts & Ice Cream" },
+                note: {
+                    de: "Eissorten: Vanille / Schokolade / Erdbeere.",
+                    en: "Ice cream flavors: Vanilla / Chocolate / Strawberry."
+                },
+                items: [
+                    { name: { de: "Waffeln", en: "Waffles" }, desc: { de: "Mit Puderzucker oder Zimt", en: "With powdered sugar or cinnamon" }, price: "4,50 €" },
+                    { name: { de: "Waffeln mit Eis", en: "Waffles with Ice Cream" }, desc: { de: "Mit Sauce und Sahne", en: "With sauce and whipped cream" }, price: "7,90 €" },
+                    { name: { de: "Waffeln mit heißen Kirschen", en: "Waffles with Hot Cherries" }, desc: { de: "Mit Eis und Sahne", en: "With ice cream and whipped cream" }, price: "7,90 €" },
+                    { name: "Tiramisu", price: "6,00 €" },
+                    { name: { de: "Torte", en: "Cake" }, desc: { de: "Mit Nuss", en: "With nuts" }, price: "4,50 €" },
+                    { name: { de: "Gemischtes Eis", en: "Mixed Ice Cream" }, desc: { de: "3 Kugeln Eis nach Wahl mit Sahne", en: "3 scoops of ice cream of your choice with whipped cream" }, price: "5,50 €" },
+                    { name: { de: "Erdbeerbecher", en: "Strawberry Sundae" }, desc: { de: "Mit Erdbeeren, Erdbeersauce und Sahne", en: "With strawberries, strawberry sauce and whipped cream" }, price: "6,90 €" },
+                    { name: { de: "Eis mit heißer Schokolade", en: "Ice Cream with Hot Chocolate" }, price: "6,50 €" },
+                    { name: { de: "Kinder Eis", en: "Kids' Ice Cream" }, desc: { de: "Mit bunten Streuseln", en: "With colorful sprinkles" }, price: "3,50 €" },
+                    { name: { de: "Sahne", en: "Whipped Cream" }, price: "0,80 €" },
+                    { name: { de: "Schokoladensauce", en: "Chocolate Sauce" }, price: "0,80 €" },
+                    { name: { de: "Erdbeersauce", en: "Strawberry Sauce" }, price: "0,80 €" },
+                    { name: { de: "Karamellsauce", en: "Caramel Sauce" }, price: "0,80 €" },
+                    { name: { de: "Streusel", en: "Sprinkles" }, price: "0,50 €" }
+                ]
+            },
+            {
+                key: "aperitif",
+                label: { de: "Aperitif", en: "Aperitifs" },
+                items: [
+                    { name: "Aperol Spritz", price: "6,00 €" },
+                    { name: "Hugo", price: "6,00 €" },
+                    { name: "Lillet", price: "6,20 €" },
+                    { name: "Martini", price: "5,50 €" },
+                    { name: "Ramazotti", price: "4,80 €" },
+                    { name: "Grappa", price: "4,50 €" },
+                    { name: "Gin Tonic", price: "5,50 €" },
+                    { name: "Whisky Cola", price: "5,50 €" }
+                ]
+            },
+            {
+                key: "longdrinks",
+                label: { de: "Longdrinks", en: "Longdrinks" },
+                items: [
+                    { name: "Vodka Lemon", price: "5,50 €" },
+                    { name: "Vodka Red Bull", price: "5,50 €" },
+                    { name: "Vodka Orange", price: "5,50 €" },
+                    { name: "Vodka Pomegranate", price: "5,50 €" },
+                    { name: "Bacardi Cola", price: "5,50 €" },
+                    { name: "Jägermeister Red Bull", price: "5,50 €" },
+                    { name: { de: "Likör mit Kirsch", en: "Liqueur with Cherry" }, price: "5,50 €" }
+                ]
+            },
+            {
+                key: "bierfass",
+                label: { de: "Bier vom Fass", en: "Draft Beer" },
+                items: [
+                    { name: "Gaffel Kölsch 0,2 l", price: "2,00 €" },
+                    { name: "Gaffel Kölsch 0,3 l", price: "2,90 €" },
+                    { name: "Gaffel Kölsch 0,4 l", price: "3,90 €" },
+                    { name: "Veltins Pils 0,2 l", price: "2,00 €" },
+                    { name: "Veltins Pils 0,3 l", price: "2,90 €" },
+                    { name: "Veltins Pils 0,4 l", price: "3,90 €" },
+                    { name: { de: "Weizen 0,5 l", en: "Wheat Beer 0,5 l" }, price: "4,90 €" }
+                ]
+            },
+            {
+                key: "wein",
+                label: { de: "Wein", en: "Wine" },
+                items: [
+                    { name: { de: "Weißwein", en: "White Wine" }, price: "5,90 €" },
+                    { name: { de: "Weißwein alkoholfrei", en: "White Wine non-alcoholic" }, price: "5,90 €" },
+                    { name: "Rosé", price: "5,90 €" },
+                    { name: { de: "Rotwein", en: "Red Wine" }, price: "5,90 €" },
+                    { name: { de: "Rotwein alkoholfrei", en: "Red Wine non-alcoholic" }, price: "5,90 €" },
+                    { name: "Lambrusco", price: "5,90 €" },
+                    { name: { de: "Sekt", en: "Sparkling Wine" }, price: "5,90 €" }
+                ]
+            },
+            {
+                key: "flaschenbier",
+                label: { de: "Flaschenbier & Alkoholfrei", en: "Bottled & Non-Alcoholic" },
+                items: [
+                    { name: { de: "Bananenweizen 0,5 l", en: "Banana Wheat Beer 0,5 l" }, price: "4,70 €" },
+                    { name: "Salitos 0,33 l", price: "3,90 €" },
+                    { name: { de: "Veltins alkoholfrei 0,33 l", en: "Veltins non-alcoholic 0,33 l" }, price: "3,00 €" },
+                    { name: { de: "Gaffel Kölsch alkoholfrei 0,33 l", en: "Gaffel Kölsch non-alcoholic 0,33 l" }, price: "3,00 €" },
+                    { name: "Radler 0,33 l", price: "3,00 €" },
+                    { name: "Fassbrause 0,33 l", price: "3,50 €" }
+                ]
+            },
+            {
+                key: "spirituosen",
+                label: { de: "Liköre & Spirituosen", en: "Liqueurs & Spirits" },
+                items: [
+                    { name: "Baileys 4 cl", price: "4,50 €" },
+                    { name: "Jägermeister 4 cl", price: "4,50 €" },
+                    { name: "Ouzo 4 cl", price: "4,50 €" },
+                    { name: "Sambuca / Sambuca Black 4 cl", price: "4,50 €" },
+                    { name: "Absolut Vodka 4 cl", price: "4,50 €" },
+                    { name: "Smirnoff Vodka 4 cl", price: "4,50 €" },
+                    { name: "Haoma Premium Vodka 4 cl", price: "4,50 €" },
+                    { name: { de: "Russische Standard Vodka 4 cl", en: "Russian Standard Vodka 4 cl" }, price: "4,50 €" },
+                    { name: "Green Day 4 cl", price: "4,50 €" },
+                    { name: { de: "Grüne Marke 4 cl", en: "Grüne Marke 4 cl" }, price: "4,50 €" },
+                    { name: "Sierra Tequila Silver/Gold 4 cl", price: "4,50 €" },
+                    { name: "Johnny Walker Red Label 4 cl", price: "4,50 €" },
+                    { name: "Jim Beam 4 cl", price: "5,00 €" },
+                    { name: "Jack Daniels 4 cl", price: "5,00 €" },
+                    { name: "Metaxa 4 cl", price: "5,00 €" },
+                    { name: { de: "Armenischer Cognac 7 Jahre 4 cl", en: "Armenian Cognac 7 Years 4 cl" }, price: "5,00 €" },
+                    { name: "Hennessy 4 cl", price: "5,90 €" }
+                ]
+            },
+            {
+                key: "cocktails",
+                label: { de: "Cocktails", en: "Cocktails" },
+                items: [
+                    { name: "Sex on the Beach", desc: { de: "Vodka, Pfirsichlikör, Cranberrysaft, Orangensaft", en: "Vodka, peach liqueur, cranberry juice, orange juice" }, price: "7,00 €" },
+                    { name: "Pina Colada", desc: { de: "Weißer Rum, Kokossirup, Sahne, Ananassaft", en: "White rum, coconut syrup, cream, pineapple juice" }, price: "7,00 €" },
+                    { name: "Mojito", desc: { de: "Limette, Rohrzucker, frische Minze, weißer Rum, Soda, Eis", en: "Lime, brown sugar, fresh mint, white rum, soda, ice" }, price: "7,00 €" },
+                    { name: { de: "Mojito Erdbeer", en: "Strawberry Mojito" }, desc: { de: "Limette, Erdbeersirup, frische Minze, Rohrzucker, weißer Rum, Soda, Eis", en: "Lime, strawberry syrup, fresh mint, brown sugar, white rum, soda, ice" }, price: "7,00 €" },
+                    { name: "Margarita", desc: { de: "Tequila Blanco, Cointreau, Limettensaft", en: "Tequila Blanco, Cointreau, lime juice" }, price: "6,00 €" },
+                    { name: "Long Island Ice Tea", desc: { de: "Vodka, Rum, Gin, Tequila, Triple Sec, Zitrone, Cola", en: "Vodka, rum, gin, tequila, triple sec, lemon, cola" }, price: "7,00 €" },
+                    { name: "Aperol Spritz", desc: { de: "Aperol, Prosecco, Soda", en: "Aperol, Prosecco, soda" }, price: "6,50 €" }
+                ]
+            },
+            {
+                key: "mocktails",
+                label: { de: "Alkoholfreie Cocktails", en: "Mocktails" },
+                items: [
+                    { name: "Virgin Mojito", desc: { de: "Limette, frische Minze, Rohrzucker, Soda, Eis", en: "Lime, fresh mint, brown sugar, soda, ice" }, price: "5,90 €" },
+                    { name: "Strawberry Mojito", desc: { de: "Erdbeeren/Erdbeersirup, Limette, Minze, Zucker, Soda, Eis", en: "Strawberries/strawberry syrup, lime, mint, sugar, soda, ice" }, price: "6,50 €" },
+                    { name: "Virgin Pina Colada", desc: { de: "Ananassaft, Kokossirup, Sahne", en: "Pineapple juice, coconut syrup, cream" }, price: "6,90 €" },
+                    { name: "Berry Mix", desc: { de: "Beerenmix, Zitronensaft, Soda", en: "Berry mix, lemon juice, soda" }, price: "6,50 €" }
+                ]
+            },
+            {
+                key: "softdrinks",
+                label: { de: "Softgetränke", en: "Soft Drinks" },
+                items: [
+                    { name: "Coca-Cola 0,2 l", price: "2,50 €" },
+                    { name: "Coca-Cola 0,4 l", price: "3,90 €" },
+                    { name: "Coca-Cola Light 0,2 l", price: "2,50 €" },
+                    { name: "Coca-Cola Light 0,4 l", price: "3,90 €" },
+                    { name: "Sprite 0,2 l", price: "2,50 €" },
+                    { name: "Sprite 0,4 l", price: "3,90 €" },
+                    { name: "Fanta 0,2 l", price: "2,50 €" },
+                    { name: "Fanta 0,4 l", price: "3,90 €" },
+                    { name: { de: "Wasser 0,2 l", en: "Water 0,2 l" }, price: "2,40 €" },
+                    { name: { de: "Wasser 0,7 l", en: "Water 0,7 l" }, price: "5,90 €" },
+                    { name: { de: "Apfelschorle 0,2 l", en: "Apple Spritzer 0,2 l" }, price: "2,50 €" },
+                    { name: { de: "Apfelschorle 0,4 l", en: "Apple Spritzer 0,4 l" }, price: "3,90 €" },
+                    { name: { de: "Limonade 0,2 l", en: "Lemonade 0,2 l" }, price: "2,50 €" },
+                    { name: { de: "Limonade 0,4 l", en: "Lemonade 0,4 l" }, price: "3,90 €" },
+                    { name: "Ice Tea 0,33 l", price: "3,50 €" },
+                    { name: "Red Bull 0,25 l", price: "4,00 €" },
+                    { name: "Tonic Water 0,4 l", price: "4,00 €" }
+                ]
+            },
+            {
+                key: "saefte",
+                label: { de: "Säfte", en: "Juices" },
+                items: [
+                    { name: { de: "Orangensaft 0,2 l", en: "Orange Juice 0,2 l" }, price: "2,00 €" },
+                    { name: { de: "Orangensaft 0,4 l", en: "Orange Juice 0,4 l" }, price: "4,00 €" },
+                    { name: { de: "Tomatensaft 0,2 l", en: "Tomato Juice 0,2 l" }, price: "2,50 €" },
+                    { name: { de: "Tomatensaft 0,4 l", en: "Tomato Juice 0,4 l" }, price: "4,00 €" },
+                    { name: { de: "Apfelsaft 0,2 l", en: "Apple Juice 0,2 l" }, price: "2,50 €" },
+                    { name: { de: "Apfelsaft 0,4 l", en: "Apple Juice 0,4 l" }, price: "4,00 €" },
+                    { name: { de: "Pfirsichsaft 0,2 l", en: "Peach Juice 0,2 l" }, price: "2,50 €" },
+                    { name: { de: "Pfirsichsaft 0,4 l", en: "Peach Juice 0,4 l" }, price: "4,00 €" },
+                    { name: { de: "Kirschsaft 0,2 l", en: "Cherry Juice 0,2 l" }, price: "2,50 €" },
+                    { name: { de: "Kirschsaft 0,4 l", en: "Cherry Juice 0,4 l" }, price: "4,00 €" },
+                    { name: { de: "Bananensaft 0,2 l", en: "Banana Juice 0,2 l" }, price: "2,50 €" },
+                    { name: { de: "Bananensaft 0,4 l", en: "Banana Juice 0,4 l" }, price: "4,00 €" }
+                ]
+            },
+            {
+                key: "heissgetraenke",
+                label: { de: "Heißgetränke", en: "Hot Drinks" },
+                items: [
+                    { name: "Espresso", price: "2,20 €" },
+                    { name: { de: "Doppelter Espresso", en: "Double Espresso" }, price: "3,90 €" },
+                    { name: { de: "Tasse Kaffee", en: "Cup of Coffee" }, price: "2,30 €" },
+                    { name: { de: "Kaffee mit Milch", en: "Coffee with Milk" }, price: "3,00 €" },
+                    { name: { de: "Großer Kaffee", en: "Large Coffee" }, price: "3,90 €" },
+                    { name: "Cappuccino", price: "3,90 €" },
+                    { name: { de: "Großer Cappuccino", en: "Large Cappuccino" }, price: "4,50 €" },
+                    { name: "Latte Macchiato", price: "3,90 €" },
+                    { name: { de: "Heiße Schokolade", en: "Hot Chocolate" }, price: "3,50 €" },
+                    { name: { de: "Heiße Schokolade mit Sahne", en: "Hot Chocolate with Whipped Cream" }, price: "3,90 €" },
+                    { name: { de: "Tee", en: "Tea" }, price: "3,00 €" },
+                    { name: { de: "Frischer Minztee mit Beeren & Honig", en: "Fresh Mint Tea with Berries & Honey" }, price: "3,50 €" }
+                ]
+            }
+        ];
+
+        // ─── CATEGORY IMAGES ───────────────────────────────────
+        // Drop a PNG with the matching name into the project folder
+        // and it appears as a banner at the top of that category.
+        // Missing files are hidden gracefully via the img onerror.
+        const categoryImages = {
+            salate:         "salads.png",
+            kinder:         "kids.png",
+            nudeln:         "pasta.png",
+            burger:         "burgers.png",
+            pizza:          "pizza.png",
+            ueberbacken:    "baked.png",
+            grill:          "grill.png",
+            gyros:          "gyros.png",
+            schnitzel:      "schnitzel.png",
+            ofenkartoffeln: "baked-potatoes.png",
+            fisch:          "fish.png",
+            beilagen:       "sides.png",
+            dessert:        "desserts.png",
+            aperitif:       "aperitifs.png",
+            longdrinks:     "longdrinks.png",
+            bierfass:       "draft-beer.png",
+            wein:           "wine.png",
+            flaschenbier:   "bottled-beer.png",
+            spirituosen:    "spirits.png",
+            cocktails:      "cocktails.png",
+            mocktails:      "mocktails.png",
+            softdrinks:     "softdrinks.png",
+            saefte:         "juices.png",
+            heissgetraenke: "hot-drinks.png"
+        };
+
+        // ─── STATE ──────────────────────────────────────────────
+        let currentLang = 'de';
+        let currentCategory = menu[0].key;
+
+        // ─── i18n APPLY ─────────────────────────────────────────
+        const langToggle = document.querySelector('.lang-toggle');
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function applyLanguage(lang) {
+            const dict = translations[lang];
+            if (!dict) return;
+            currentLang = lang;
+            document.documentElement.lang = lang;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                const attr = el.getAttribute('data-i18n-attr');
+                if (dict[key] === undefined) return;
+                if (attr) el.setAttribute(attr, dict[key]);
+                else el.textContent = dict[key];
+            });
+            langToggle.setAttribute('data-lang', lang);
+            langToggle.setAttribute('aria-label',
+                lang === 'de' ? 'Switch to English' : 'Auf Deutsch umschalten');
+            try { localStorage.setItem('site.lang', lang); } catch (e) {}
+
+            renderPills();
+            renderCategory(currentCategory);
+        }
+
+        function toggleLanguage() {
+            applyLanguage(currentLang === 'de' ? 'en' : 'de');
+        }
+
+        langToggle.addEventListener('click', toggleLanguage);
+        langToggle.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggleLanguage();
+            }
+        });
+
+        // ─── TAB SWITCHING ──────────────────────────────────────
+        const tabPanels = {
+            home: document.getElementById('tab-home'),
+            menu: document.getElementById('tab-menu')
+        };
+
+        function showTab(name) {
+            if (!tabPanels[name]) return;
+            Object.entries(tabPanels).forEach(([key, panel]) => {
+                panel.classList.toggle('active', key === name);
+            });
+            document.querySelectorAll('.tab-link').forEach(link => {
+                link.classList.toggle('active', link.dataset.tab === name);
+            });
+            if (history.replaceState) {
+                history.replaceState(null, '', '#' + name);
+            }
+            window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+
+        document.querySelectorAll('[data-tab]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                showTab(link.dataset.tab);
+            });
+        });
+
+        // ─── MENU RENDER ────────────────────────────────────────
+        const pillBar = document.getElementById('category-bar');
+        const menuContent = document.getElementById('menu-content');
+
+        function renderPills() {
+            pillBar.innerHTML = menu.map(cat => {
+                const active = cat.key === currentCategory ? 'active' : '';
+                const sel = cat.key === currentCategory ? 'true' : 'false';
+                return `<button class="cat-pill ${active}" data-cat="${cat.key}" role="tab" aria-selected="${sel}">${escapeHtml(cat.label[currentLang])}</button>`;
+            }).join('');
+
+            pillBar.querySelectorAll('.cat-pill').forEach(pill => {
+                pill.addEventListener('click', () => {
+                    currentCategory = pill.dataset.cat;
+                    pillBar.querySelectorAll('.cat-pill').forEach(p => {
+                        const a = p === pill;
+                        p.classList.toggle('active', a);
+                        p.setAttribute('aria-selected', a ? 'true' : 'false');
+                    });
+                    renderCategory(currentCategory);
+                });
+            });
+        }
+
+        // Pick a localized value: accepts a plain string (same in both langs)
+        // or an object like { de: "...", en: "..." }.
+        function pick(field, lang) {
+            if (field == null) return '';
+            if (typeof field === 'string') return field;
+            return field[lang] || field.de || '';
+        }
+
+        function renderCategory(key) {
+            const cat = menu.find(c => c.key === key);
+            if (!cat) return;
+
+            const labelText = pick(cat.label, currentLang);
+            const imageFile = categoryImages[cat.key];
+            const imgHtml = imageFile
+                ? `<div class="category-image"><img src="${escapeHtml(imageFile)}" alt="${escapeHtml(labelText)}" loading="lazy" onerror="this.parentElement.style.display='none'"></div>`
+                : '';
+
+            const headingHtml = `
+                <div class="category-heading">
+                    <h2>${escapeHtml(labelText)}</h2>
+                    ${cat.note ? `<p class="category-note">${escapeHtml(cat.note[currentLang])}</p>` : ''}
+                </div>`;
+
+            const itemsHtml = cat.items.map(item => `
+                <div class="menu-item-row">
+                    <div class="menu-item-header">
+                        <span class="item-name">${escapeHtml(pick(item.name, currentLang))}</span>
+                        <span class="item-price">${escapeHtml(item.price)}</span>
+                    </div>
+                    ${item.desc ? `<div class="menu-item-desc">${escapeHtml(pick(item.desc, currentLang))}</div>` : ''}
+                </div>
+            `).join('');
+
+            menuContent.innerHTML = `<div class="menu-category">${imgHtml}${headingHtml}${itemsHtml}</div>`;
+        }
+
+        // ─── FOOTER YEAR ────────────────────────────────────────
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // ─── INIT ───────────────────────────────────────────────
+        let saved = 'de';
+        try { saved = localStorage.getItem('site.lang') || 'de'; } catch (e) {}
+        applyLanguage(saved);
+
+        const initialHash = (window.location.hash || '#home').replace('#', '');
+        if (tabPanels[initialHash]) showTab(initialHash);
+    </script>
+
+</body>
+</html>

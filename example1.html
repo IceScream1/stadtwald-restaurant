@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stadtwald Restaurant - Sidebar Draft</title>
+    <style>
+        /* Variant C: Ultra-Minimalist Dark Sidebar */
+        :root {
+            --bg-base: #050505;
+            --bg-sidebar: #0f0f0f;
+            --accent-color: #d8764e;
+            --text-primary: #ffffff;
+            --text-faded: #666666;
+            --border-line: #1a1a1a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Fixed Vertical Sidebar */
+        aside {
+            width: 280px;
+            background-color: var(--bg-sidebar);
+            border-right: 1px solid var(--border-line);
+            padding: 3rem 2rem;
+            position: fixed;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand {
+            font-size: 1.8rem;
+            font-weight: 200;
+            letter-spacing: 2px;
+            margin-bottom: 4rem;
+            text-transform: uppercase;
+        }
+
+        .brand strong {
+            font-weight: 700;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: var(--text-faded);
+            text-decoration: none;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            display: block;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--text-primary);
+            padding-left: 10px;
+            border-left: 2px solid var(--accent-color);
+        }
+
+        /* Main Content Area */
+        main {
+            margin-left: 280px; /* Offset for sidebar */
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Minimal Hero Staging */
+        .hero-wireframe {
+            height: 30vh;
+            min-height: 250px;
+            background:
+                linear-gradient(to bottom, rgba(5, 5, 5, 0.35), rgba(5, 5, 5, 0.75)),
+                url("IMG_8202.jpeg") center / cover no-repeat;
+            border-bottom: 1px solid var(--border-line);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-wireframe span {
+            display: none;
+        }
+
+        /* Clean List Menu */
+        .content-wrapper {
+            padding: 4rem 5rem;
+            max-width: 900px;
+        }
+
+        .category-title {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--text-faded);
+            margin-bottom: 3rem;
+        }
+
+        .menu-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .menu-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .item-title {
+            font-size: 1.2rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .item-dots {
+            flex: 1;
+            border-bottom: 1px dotted var(--text-faded);
+            margin: 0 1rem 0.4rem 1rem;
+            opacity: 0.3;
+        }
+
+        .item-price {
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .item-ingredients {
+            font-size: 0.9rem;
+            color: var(--text-faded);
+            line-height: 1.6;
+            max-width: 80%;
+        }
+    </style>
+</head>
+<body>
+
+    <aside>
+        <div class="brand">Stadt<strong>wald</strong></div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#" class="active">Speisekarte</a></li>
+                <li><a href="#">Mittagstisch</a></li>
+                <li><a href="#">Biergarten</a></li>
+                <li><a href="#">Über Uns</a></li>
+                <li><a href="#">Kontakt</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <div class="hero-wireframe">
+            <span>[ Hero Image Placeholder ]</span>
+        </div>
+
+        <div class="content-wrapper">
+            <h2 class="category-title">Salate</h2>
+
+            <div class="menu-list">
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-title">Gemischter Salat</span>
+                        <div class="item-dots"></div>
+                        <span class="item-price">7,90 €</span>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-title">Beilagen Salat</span>
+                        <div class="item-dots"></div>
+                        <span class="item-price">4,50 €</span>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-title">Caesar Salat</span>
+                        <div class="item-dots"></div>
+                        <span class="item-price">12,90 €</span>
+                    </div>
+                    <div class="item-ingredients">Hähnchenbrust, Romanasalat, Tomaten, Parmesan, Caesar-Dressing</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-title">Thunfisch Salat</span>
+                        <div class="item-dots"></div>
+                        <span class="item-price">12,90 €</span>
+                    </div>
+                    <div class="item-ingredients">Salat, Thunfisch, Tomaten, Gurken, Mais, Zwiebeln, Ei</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

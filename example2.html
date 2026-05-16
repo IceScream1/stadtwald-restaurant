@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stadtwald Restaurant - Grid Draft</title>
+    <style>
+        /* Variant B: Slate Dark Theme & Card Variables */
+        :root {
+            --bg-body: #16181a;
+            --bg-card: #222528;
+            --brand-orange: #d8764e;
+            --text-main: #f0f0f0;
+            --text-secondary: #9aa0a6;
+            --border-subtle: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        /* Left-Right Split Header */
+        header {
+            background-color: var(--bg-body);
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-subtle);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--text-main);
+        }
+
+        .logo span {
+            color: var(--brand-orange);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+        nav a:hover {
+            color: var(--brand-orange);
+        }
+
+        /* Left-Aligned Hero */
+        .hero-banner {
+            height: 350px;
+            background:
+                linear-gradient(to right, rgba(22, 24, 26, 0.92) 0%, rgba(22, 24, 26, 0.55) 50%, rgba(22, 24, 26, 0.25) 100%),
+                url("IMG_8217.jpeg") center / cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 5%;
+            border-bottom: 1px dashed #333;
+            position: relative;
+        }
+
+        .hero-banner h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            max-width: 500px;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+        }
+
+        .btn-solid {
+            background-color: var(--brand-orange);
+            color: #fff;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: fit-content;
+            text-decoration: none;
+        }
+
+        /* Card-Based Menu Layout */
+        .menu-section {
+            padding: 4rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: var(--brand-orange);
+            border-bottom: 2px solid var(--bg-card);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .menu-card {
+            background-color: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid transparent;
+            transition: border-left-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .menu-card:hover {
+            border-left-color: var(--brand-orange);
+            transform: translateY(-2px);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+        }
+
+        .dish-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .dish-price {
+            font-size: 1.1rem;
+            color: var(--brand-orange);
+            font-weight: 700;
+        }
+
+        .dish-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Stadt<span>wald</span></div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Speisekarte</a></li>
+                <li><a href="#">Mittagstisch</a></li>
+                <li><a href="#">Biergarten</a></li>
+                <li><a href="#">Über Uns</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero-banner">
+            <h1>Willkommen im Stadtwald</h1>
+            <a href="#" class="btn-solid">Speisekarte ansehen</a>
+        </section>
+
+        <section class="menu-section">
+            <h2 class="section-header">Salate</h2>
+
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <div class="card-top">
+                        <span class="dish-name">Gemischter Salat</span>
+                        <span class="dish-price">7,90 €</span>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="card-top">
+                        <span class="dish-name">Beilagen Salat</span>
+                        <span class="dish-price">4,50 €</span>
+                    </div>
+                </div>
+
+                <div class="menu-card">
+                    <div class="card-top">
+                        <span class="dish-name">Caesar Salat</span>
+                        <span class="dish-price">12,90 €</span>
+                    </div>
+                    <div class="dish-desc">
+                        Hähnchenbrust, Romanasalat, Tomaten, Parmesan, Caesar-Dressing
+                    </div>
+                </div>
+                
+                <div class="menu-card">
+                    <div class="card-top">
+                        <span class="dish-name">Thunfisch Salat</span>
+                        <span class="dish-price">12,90 €</span>
+                    </div>
+                    <div class="dish-desc">
+                        Salat, Thunfisch, Tomaten, Gurken, Mais, Zwiebeln, Ei
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

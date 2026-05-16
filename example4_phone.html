@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stadtwald - Fully Responsive Draft</title>
+    <style>
+        /* Responsive Variables */
+        :root {
+            --bg-base: #0a0a0a;
+            --bg-surface: #1a1a1a;
+            --brand-orange: #d8764e;
+            --text-main: #f4f4f4;
+            --text-muted: #888888;
+            --border-color: #2a2a2a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* --- HEADER STRUCTURE --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+            background-color: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            color: var(--brand-orange);
+        }
+
+        /* Desktop Navigation (Hidden on Mobile) */
+        nav ul {
+            display: none; /* Hidden by default for mobile */
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--brand-orange);
+        }
+
+        .header-cta {
+            display: none; /* Hidden on mobile */
+            background-color: var(--brand-orange);
+            color: #fff;
+            padding: 0.6rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .hamburger {
+            font-size: 1.8rem;
+            cursor: pointer;
+            display: block; /* Visible on mobile */
+        }
+
+        /* Right-side cluster: keeps the language toggle anchored next to the CTA / hamburger */
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+        }
+
+        /* --- LANGUAGE TOGGLE (DE / EN) --- */
+        .lang-toggle {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            padding: 3px;
+            cursor: pointer;
+            user-select: none;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            transition: border-color 0.2s ease;
+        }
+
+        .lang-toggle:hover {
+            border-color: var(--brand-orange);
+        }
+
+        .lang-toggle .lang-slider {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: calc(50% - 3px);
+            height: calc(100% - 6px);
+            background-color: var(--brand-orange);
+            border-radius: 999px;
+            transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 8px rgba(216, 118, 78, 0.35);
+        }
+
+        .lang-toggle[data-lang="en"] .lang-slider {
+            transform: translateX(100%);
+        }
+
+        .lang-toggle .lang-option {
+            position: relative;
+            z-index: 1;
+            padding: 0.35rem 0.75rem;
+            color: var(--text-muted);
+            transition: color 0.28s ease;
+        }
+
+        .lang-toggle[data-lang="de"] .lang-option[data-value="de"],
+        .lang-toggle[data-lang="en"] .lang-option[data-value="en"] {
+            color: #fff;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 250px;
+            background:
+                linear-gradient(to bottom, rgba(10, 10, 10, 0.25) 0%, rgba(10, 10, 10, 0.55) 60%, var(--bg-base) 100%),
+                url("IMG_8198.jpeg") center / cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem 5%;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            z-index: 1;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+        }
+
+        /* --- MENU SECTION --- */
+        .menu-section {
+            padding: 2rem 5% 6rem; /* Extra padding at bottom for mobile CTA */
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .category-title {
+            font-size: 1.2rem;
+            color: var(--brand-orange);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .category-title::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background-color: var(--border-color);
+        }
+
+        /* CSS Grid for Responsive Cards */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr; /* 1 column on mobile */
+            gap: 1.2rem;
+        }
+
+        .menu-item {
+            background-color: var(--bg-surface);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: transform 0.2s ease;
+            border: 1px solid transparent;
+        }
+
+        .menu-item:hover {
+            border-color: var(--border-color);
+            transform: translateY(-2px);
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+            gap: 1rem;
+        }
+
+        .item-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .item-price {
+            font-weight: 700;
+            color: var(--brand-orange);
+            white-space: nowrap;
+        }
+
+        .item-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* --- MOBILE FLOATING ACTION BUTTON --- */
+        .mobile-cta-wrapper {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem 5%;
+            background: linear-gradient(to top, var(--bg-base) 70%, transparent);
+            z-index: 90;
+        }
+
+        .mobile-cta-btn {
+            display: block;
+            width: 100%;
+            background-color: var(--brand-orange);
+            color: #fff;
+            text-align: center;
+            padding: 1rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(216, 118, 78, 0.2);
+        }
+
+        /* =========================================
+           TABLET & DESKTOP ADAPTATIONS (MEDIA QUERIES)
+           ========================================= */
+
+        @media (min-width: 768px) {
+            /* On Tablet and bigger: Make the menu 2 columns */
+            .menu-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .hero {
+                height: 350px; /* Taller hero image */
+            }
+            .hero h1 {
+                font-size: 3rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            /* On Desktop: Show full menu, hide mobile stuff */
+            .hamburger {
+                display: none; /* Hide the mobile menu icon */
+            }
+            nav ul {
+                display: flex; /* Show the top navigation links */
+            }
+            .header-cta {
+                display: block; /* Show the top right "Reserve" button */
+            }
+            .mobile-cta-wrapper {
+                display: none; /* Hide the bottom floating button */
+            }
+            .menu-section {
+                padding-bottom: 4rem; /* Remove the extra space from the mobile button */
+            }
+            /* On very wide screens, make it 3 columns */
+            .menu-grid {
+                grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Stadt<span>wald</span></div>
+
+        <nav>
+            <ul>
+                <li><a href="#" data-i18n="nav.home">Home</a></li>
+                <li><a href="#" data-i18n="nav.menu">Speisekarte</a></li>
+                <li><a href="#" data-i18n="nav.lunch">Mittagstisch</a></li>
+                <li><a href="#" data-i18n="nav.beergarden">Biergarten</a></li>
+                <li><a href="#" data-i18n="nav.about">Über Uns</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-right">
+            <div class="lang-toggle" data-lang="de" role="switch" aria-label="Sprache wechseln" tabindex="0">
+                <span class="lang-slider"></span>
+                <span class="lang-option" data-value="de">DE</span>
+                <span class="lang-option" data-value="en">EN</span>
+            </div>
+
+            <a href="#" class="header-cta" data-i18n="cta.reserve">Tisch Reservieren</a>
+
+            <div class="hamburger">☰</div>
+        </div>
+    </header>
+
+    <main>
+        <div class="hero">
+            <h1 data-i18n="hero.title">Speisekarte.</h1>
+        </div>
+
+        <div class="menu-section">
+            <h2 class="category-title" data-i18n="menu.salads">Salate</h2>
+
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-title" data-i18n="item.mixed.title">Gemischter Salat</span>
+                        <span class="item-price">7,90 €</span>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-title" data-i18n="item.side.title">Beilagen Salat</span>
+                        <span class="item-price">4,50 €</span>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-title" data-i18n="item.caesar.title">Caesar Salat</span>
+                        <span class="item-price">12,90 €</span>
+                    </div>
+                    <div class="item-desc" data-i18n="item.caesar.desc">Hähnchenbrust, Romanasalat, Tomaten, Parmesan, Caesar-Dressing</div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-header">
+                        <span class="item-title" data-i18n="item.tuna.title">Thunfisch Salat</span>
+                        <span class="item-price">12,90 €</span>
+                    </div>
+                    <div class="item-desc" data-i18n="item.tuna.desc">Salat, Thunfisch, Tomaten, Gurken, Mais, Zwiebeln, Ei</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="mobile-cta-wrapper">
+        <a href="#" class="mobile-cta-btn" data-i18n="cta.reserve">Tisch Reservieren</a>
+    </div>
+
+    <script>
+        const translations = {
+            de: {
+                "page.title": "Stadtwald - Fully Responsive Draft",
+                "nav.home": "Home",
+                "nav.menu": "Speisekarte",
+                "nav.lunch": "Mittagstisch",
+                "nav.beergarden": "Biergarten",
+                "nav.about": "Über Uns",
+                "cta.reserve": "Tisch Reservieren",
+                "hero.title": "Speisekarte.",
+                "menu.salads": "Salate",
+                "item.mixed.title": "Gemischter Salat",
+                "item.side.title": "Beilagen Salat",
+                "item.caesar.title": "Caesar Salat",
+                "item.caesar.desc": "Hähnchenbrust, Romanasalat, Tomaten, Parmesan, Caesar-Dressing",
+                "item.tuna.title": "Thunfisch Salat",
+                "item.tuna.desc": "Salat, Thunfisch, Tomaten, Gurken, Mais, Zwiebeln, Ei"
+            },
+            en: {
+                "page.title": "Stadtwald - Fully Responsive Draft",
+                "nav.home": "Home",
+                "nav.menu": "Menu",
+                "nav.lunch": "Lunch",
+                "nav.beergarden": "Beer Garden",
+                "nav.about": "About Us",
+                "cta.reserve": "Reserve a Table",
+                "hero.title": "Menu.",
+                "menu.salads": "Salads",
+                "item.mixed.title": "Mixed Salad",
+                "item.side.title": "Side Salad",
+                "item.caesar.title": "Caesar Salad",
+                "item.caesar.desc": "Chicken breast, romaine lettuce, tomatoes, parmesan, Caesar dressing",
+                "item.tuna.title": "Tuna Salad",
+                "item.tuna.desc": "Lettuce, tuna, tomatoes, cucumbers, corn, onions, egg"
+            }
+        };
+
+        const langToggle = document.querySelector('.lang-toggle');
+
+        function applyLanguage(lang) {
+            const dict = translations[lang];
+            if (!dict) return;
+            document.documentElement.lang = lang;
+            document.title = dict["page.title"];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key] !== undefined) el.textContent = dict[key];
+            });
+            langToggle.setAttribute('data-lang', lang);
+            langToggle.setAttribute('aria-label',
+                lang === 'de' ? 'Switch to English' : 'Auf Deutsch umschalten');
+            try { localStorage.setItem('site.lang', lang); } catch (e) {}
+        }
+
+        function toggleLanguage() {
+            const next = langToggle.getAttribute('data-lang') === 'de' ? 'en' : 'de';
+            applyLanguage(next);
+        }
+
+        langToggle.addEventListener('click', toggleLanguage);
+
+        langToggle.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                toggleLanguage();
+            }
+        });
+
+        let saved = 'de';
+        try { saved = localStorage.getItem('site.lang') || 'de'; } catch (e) {}
+        applyLanguage(saved);
+    </script>
+
+</body>
+</html>
