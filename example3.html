@@ -59,6 +59,14 @@
             z-index: 100;
             transform: translateZ(0);
             will-change: transform;
+            transition: padding 0.25s ease, gap 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        /* Compact state — applied via JS once the page is scrolled past ~60px */
+        header.scrolled {
+            padding: 0.55rem 5%;
+            gap: 0.5rem;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
         }
 
         .brand {
@@ -75,7 +83,9 @@
             display: block;
             transform: rotate(-30deg);
             transform-origin: center;
+            transition: width 0.25s ease;
         }
+        header.scrolled .brand-wheat { width: 36px; }
 
         .brand-name {
             font-family: 'DM Serif Text', serif;
@@ -86,8 +96,13 @@
             color: var(--text-bright);
             text-align: center;
             line-height: 1.25;
+            transition: font-size 0.25s ease, letter-spacing 0.25s ease;
         }
         .brand-name span { color: var(--accent); }
+        header.scrolled .brand-name {
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
 
         /* Inline SVG icons — info cards */
         .info-card .icon svg {
@@ -202,6 +217,61 @@
                 linear-gradient(180deg, rgba(10,10,10,0.0) 0%, rgba(10,10,10,0.0) 60%, rgba(10,10,10,0.95) 100%),
                 url("IMG_8213.jpeg") center / cover no-repeat;
             border-bottom: 1px solid var(--border-color);
+        }
+
+        /* ─── HERO MENU CTA STRIP ──────────────────────────────── */
+        .hero-cta-strip {
+            padding: 1.5rem 5% 0.5rem;
+            text-align: center;
+        }
+        .menu-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            padding: 1rem 2.2rem;
+            min-height: 52px;
+            background-color: var(--accent);
+            color: #fff;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 0.3px;
+            box-shadow: 0 6px 24px rgba(216, 118, 78, 0.28);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .menu-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 28px rgba(216, 118, 78, 0.42);
+        }
+        .menu-cta:active { transform: translateY(0); }
+        .menu-cta .menu-cta-icon {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            fill: none;
+        }
+        @media (max-width: 480px) {
+            .menu-cta { width: 100%; max-width: 360px; }
+        }
+
+        /* ─── EMBEDDED MAP ─────────────────────────────────────── */
+        .location-map {
+            margin-top: 1.5rem;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            height: 280px;
+            background-color: var(--bg-surface);
+        }
+        .location-map iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+        @media (min-width: 700px) {
+            .location-map { height: 360px; }
         }
 
         /* ─── SECTION WRAPPER ──────────────────────────────────── */
@@ -336,6 +406,103 @@
             font-size: 0.95rem;
         }
 
+        /* ─── REVIEWS (Google Maps) ─────────────────────────────── */
+        .reviews-section {
+            padding: 3.5rem 0;
+            overflow: hidden;
+        }
+        .reviews-header,
+        .reviews-footer {
+            text-align: center;
+            padding: 0 5%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .reviews-header { margin-bottom: 2rem; }
+        .reviews-footer { margin-top: 2rem; }
+
+        .reviews-marquee {
+            overflow: hidden;
+            position: relative;
+            -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
+        }
+        .reviews-track {
+            display: flex;
+            gap: 1rem;
+            width: max-content;
+            padding: 1rem 5%;
+            animation: scroll-reviews 60s linear infinite;
+        }
+        .reviews-marquee:hover .reviews-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes scroll-reviews {
+            from { transform: translateX(-50%); }
+            to   { transform: translateX(0); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reviews-track { animation: none; }
+            .reviews-marquee { overflow-x: auto; }
+        }
+
+        .review-card {
+            flex-shrink: 0;
+            width: 280px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 1.4rem 1.3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+        .review-head {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .review-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #fff;
+            flex-shrink: 0;
+            user-select: none;
+        }
+        .review-meta { display: flex; flex-direction: column; gap: 0.05rem; }
+        .review-name { font-weight: 600; font-size: 0.92rem; color: var(--text-bright); }
+        .review-age { font-size: 0.78rem; color: var(--text-muted); }
+
+        .review-stars {
+            display: flex;
+            gap: 2px;
+            color: var(--accent);
+        }
+        .review-stars svg { width: 16px; height: 16px; }
+
+        .review-text {
+            font-size: 0.86rem;
+            line-height: 1.55;
+            color: var(--text-muted);
+            display: -webkit-box;
+            -webkit-line-clamp: 5;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        @media (min-width: 700px) {
+            .review-card { width: 340px; }
+            .reviews-section { padding: 5rem 0; }
+        }
+
         /* ─── MENU TAB ─────────────────────────────────────────── */
         .menu-hero {
             padding: 3rem 5% 1.5rem;
@@ -353,7 +520,7 @@
         /* Sticky category pill bar */
         .category-bar-wrap {
             position: sticky;
-            top: 92px;
+            top: var(--header-height, 92px);
             z-index: 50;
             background-color: var(--bg-main);
             border-bottom: 1px solid var(--border-color);
@@ -402,7 +569,7 @@
 
         .category-image {
             width: 100%;
-            height: 180px;
+            height: 230px;
             border-radius: 14px;
             overflow: hidden;
             margin-bottom: 1.25rem;
@@ -414,14 +581,14 @@
             height: 100%;
             object-fit: cover;
             display: block;
-            /* Zoom slightly with the LEFT side anchored — the right edge
-               (and any bottom-right corner watermark) gets clipped by the
-               container's overflow: hidden. */
-            transform: scale(1.08);
+            /* Minimal zoom — just enough to nudge a bottom-right watermark
+               outside the visible area without obviously cropping the photo.
+               Tuning knob: 1.0 = no crop, 1.06 = current sweet spot, 1.08+ = noticeable crop. */
+            transform: scale(1.06);
             transform-origin: left center;
         }
         @media (min-width: 700px) {
-            .category-image { height: 240px; }
+            .category-image { height: 320px; }
         }
 
         .category-heading {
@@ -531,15 +698,19 @@
                 justify-content: space-between;
                 padding: 1.25rem 5%;
             }
+            header.scrolled {
+                padding: 0.65rem 5%;
+            }
             .brand { align-items: flex-start; }
             .brand-wheat { width: 46px; }
+            header.scrolled .brand-wheat { width: 32px; }
             .brand-name { font-size: 1.5rem; text-align: left; }
+            header.scrolled .brand-name { font-size: 1.15rem; }
             body { padding-bottom: 0; }
             .mobile-call { display: none; }
             .info-grid { grid-template-columns: repeat(3, 1fr); }
             .hero { min-height: 65vh; }
             section.block { padding: 5rem 5%; }
-            .category-bar-wrap { top: 74px; }
         }
     </style>
 </head>
@@ -589,6 +760,18 @@
         <section id="tab-home" class="tab-panel active">
 
             <div class="hero" role="img" aria-label="Stadtwald Restaurant Schild bei Nacht"></div>
+
+            <div class="hero-cta-strip">
+                <a href="#menu" class="menu-cta" data-tab="menu">
+                    <svg class="menu-cta-icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M3 6h14M3 12h14M3 18h14"/>
+                        <circle cx="20" cy="6"  r="1" fill="currentColor" stroke="none"/>
+                        <circle cx="20" cy="12" r="1" fill="currentColor" stroke="none"/>
+                        <circle cx="20" cy="18" r="1" fill="currentColor" stroke="none"/>
+                    </svg>
+                    <span data-i18n="hero.menuCta">Speisekarte ansehen →</span>
+                </a>
+            </div>
 
             <section class="block">
                 <span class="eyebrow" data-i18n="about.eyebrow">Über uns</span>
@@ -657,6 +840,16 @@
                     </div>
 
                 </div>
+
+                <div class="location-map">
+                    <iframe
+                        src="https://maps.google.com/maps?q=M%C3%BCnstereifeler+Stra%C3%9Fe+150,+53879+Euskirchen&amp;z=16&amp;output=embed"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Standort Stadtwald Restaurant"
+                        data-i18n-attr="title"
+                        data-i18n="map.title"></iframe>
+                </div>
             </section>
 
             <section class="block">
@@ -671,6 +864,22 @@
                         <p data-i18n="biergarten.events.text">Ob Geburtstag, Familienfeier oder kleines Firmenevent — sprechen Sie uns an, wir finden gemeinsam den passenden Rahmen.</p>
                         <a class="info-link" href="tel:+4922517845093" data-i18n="biergarten.events.cta">Anfrage stellen →</a>
                     </div>
+                </div>
+            </section>
+
+            <section class="reviews-section">
+                <div class="reviews-header">
+                    <span class="eyebrow" data-i18n="reviews.eyebrow">Bewertungen</span>
+                    <h2 class="section-title" data-i18n="reviews.title">Was unsere Gäste sagen</h2>
+                </div>
+
+                <div class="reviews-marquee">
+                    <div class="reviews-track" id="reviews-track"></div>
+                </div>
+
+                <div class="reviews-footer">
+                    <a href="https://www.google.com/maps/place/Pizza+Grill+Haus+777/@50.6417331,6.7926104,17.54z/data=!4m17!1m8!3m7!1s0x47bf0fe74591e971:0xd637b455c9c5a31!2sM%C3%BCnstereifeler+Str.+150,+53879+Euskirchen,+Germany!3b1!8m2!3d50.6418975!4d6.7935707!16s%2Fg%2F11b8z56f95!3m7!1s0x47bf0f638024e11b:0x53f1be7cf7f69a51!8m2!3d50.6418836!4d6.7935872!9m1!1b1!16s%2Fg%2F11tjgm2f3h!5m2!1e4!1e1"
+                       target="_blank" rel="noopener" class="info-link" data-i18n="reviews.viewAll">Alle Bewertungen auf Google ansehen →</a>
                 </div>
             </section>
 
@@ -720,6 +929,8 @@
                 "meta.description": "Stadtwald Restaurant & Biergarten in Euskirchen. Frische Küche, Pizza, Gyros, Burger, Grill, Fisch und Biergarten. Jetzt reservieren: 02251 7845093.",
                 "nav.home": "Home",
                 "nav.menu": "Speisekarte",
+                "hero.menuCta": "Speisekarte ansehen →",
+                "map.title": "Standort Stadtwald Restaurant",
                 "about.eyebrow": "Über uns",
                 "about.title": "Frische Küche, gemütliche Atmosphäre.",
                 "about.p1": "Im Stadtwald Restaurant & Biergarten erwartet Sie eine abwechslungsreiche Küche mit Pizza, Gyros, Burger, frischem Fisch und Gerichten vom Grill. Ob für einen entspannten Abend, ein gemütliches Mittagessen oder eine Feier mit Freunden und Familie — bei uns sind Sie genau richtig.",
@@ -742,6 +953,9 @@
                 "biergarten.events.title": "Auch für Feiern & Events",
                 "biergarten.events.text": "Ob Geburtstag, Familienfeier oder kleines Firmenevent — sprechen Sie uns an, wir finden gemeinsam den passenden Rahmen.",
                 "biergarten.events.cta": "Anfrage stellen →",
+                "reviews.eyebrow": "Bewertungen",
+                "reviews.title": "Was unsere Gäste sagen.",
+                "reviews.viewAll": "Alle Bewertungen auf Google ansehen →",
                 "menu.title": "Speisekarte",
                 "menu.subtitle": "Wählen Sie eine Kategorie",
                 "footer.hours": "Mo – Sa: 11:30 – 23:00  ·  So: 12:00 – 22:00",
@@ -752,6 +966,8 @@
                 "meta.description": "Stadtwald Restaurant & Beer Garden in Euskirchen. Fresh cuisine, pizza, gyros, burgers, grill, fish and a beer garden. Reserve now: 02251 7845093.",
                 "nav.home": "Home",
                 "nav.menu": "Menu",
+                "hero.menuCta": "View the Menu →",
+                "map.title": "Stadtwald Restaurant location",
                 "about.eyebrow": "About us",
                 "about.title": "Fresh cuisine, cozy atmosphere.",
                 "about.p1": "At Stadtwald Restaurant & Beer Garden you'll find a varied menu with pizza, gyros, burgers, fresh fish and grilled dishes. Whether for a relaxed evening, a cozy lunch, or a celebration with friends and family — you're in the right place.",
@@ -774,6 +990,9 @@
                 "biergarten.events.title": "For celebrations & events",
                 "biergarten.events.text": "Whether it's a birthday, family celebration or small company event — get in touch and we'll find the right setting together.",
                 "biergarten.events.cta": "Send inquiry →",
+                "reviews.eyebrow": "Reviews",
+                "reviews.title": "What our guests are saying.",
+                "reviews.viewAll": "Read all reviews on Google →",
                 "menu.title": "Menu",
                 "menu.subtitle": "Choose a category",
                 "footer.hours": "Mon – Sat: 11:30 – 23:00  ·  Sun: 12:00 – 22:00",
@@ -1175,35 +1394,97 @@
         ];
 
         // ─── CATEGORY IMAGES ───────────────────────────────────
-        // Drop a PNG with the matching name into the project folder
-        // and it appears as a banner at the top of that category.
-        // Missing files are hidden gracefully via the img onerror.
+        // Filenames match the English menu label exactly (Title Case,
+        // with spaces and & where applicable). Drop the PNG into the
+        // project folder and it appears as a banner. Missing files
+        // are hidden gracefully via the img onerror.
         const categoryImages = {
-            salate:         "salads.png",
-            kinder:         "kids.png",
-            nudeln:         "pasta.png",
-            burger:         "burgers.png",
-            pizza:          "pizza.png",
-            ueberbacken:    "baked.png",
-            grill:          "grill.png",
-            gyros:          "gyros.png",
-            schnitzel:      "schnitzel.png",
-            ofenkartoffeln: "baked-potatoes.png",
-            fisch:          "fish.png",
-            beilagen:       "sides.png",
-            dessert:        "desserts.png",
-            aperitif:       "aperitifs.png",
-            longdrinks:     "longdrinks.png",
-            bierfass:       "draft-beer.png",
-            wein:           "wine.png",
-            flaschenbier:   "bottled-beer.png",
-            spirituosen:    "spirits.png",
-            cocktails:      "cocktails.png",
-            mocktails:      "mocktails.png",
-            softdrinks:     "softdrinks.png",
-            saefte:         "juices.png",
-            heissgetraenke: "hot-drinks.png"
+            salate:         "Salads.png",
+            kinder:         "Kids.png",
+            nudeln:         "Pasta.png",
+            burger:         "Burgers.png",
+            pizza:          "Pizza.png",
+            ueberbacken:    "Baked.png",
+            grill:          "Grill.png",
+            gyros:          "Gyros.png",
+            schnitzel:      "Schnitzel & Medallions.png",
+            ofenkartoffeln: "Baked Potatoes.png",
+            fisch:          "Fish.png",
+            beilagen:       "Sides.png",
+            dessert:        "Desserts & Ice Cream.png",
+            aperitif:       "Aperitifs.png",
+            longdrinks:     "Longdrinks.png",
+            bierfass:       "Draft Beer.png",
+            wein:           "Wine.png",
+            flaschenbier:   "Bottled & Non-Alcoholic.png",
+            spirituosen:    "Liqueurs & Spirits.png",
+            cocktails:      "Cocktails.png",
+            mocktails:      "Mocktails.png",
+            softdrinks:     "Soft Drinks.png",
+            saefte:         "Juices.png",
+            heissgetraenke: "Hot Drinks.png"
         };
+
+        // ─── REVIEWS (from Google Maps) ────────────────────────
+        const STAR_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.39 6.25L21 8.91l-5 4.5L17.45 20 12 16.41 6.55 20 8 13.41 3 8.91l6.61-.66L12 2z"/></svg>';
+
+        const reviews = [
+            {
+                name: "Veronika Hinz",
+                color: "#a35858",
+                rating: 5,
+                age: "8 months ago",
+                text: "I'm absolutely thrilled! The food was delicious, freshly prepared, and arrived nice and hot. I especially appreciated the wide selection – there really is something for everyone. The delivery was punctual and the staff were friendly. I will definitely order again!"
+            },
+            {
+                name: "T. W.",
+                color: "#3b8c7c",
+                rating: 5,
+                age: "10 months ago",
+                text: "We've been ordering from here for a while now, and the food is always delicious, hot, and fresh! The whole team is always super friendly, and it's a pleasure to order or pick up food there."
+            },
+            {
+                name: "Charlotta vH",
+                color: "#5a8ec3",
+                rating: 5,
+                age: "6 months ago",
+                text: "We've ordered food a few times now, and the delivery was always prompt. Pizza, burgers, fries, currywurst, and pasta were all great. The food was always on point."
+            },
+            {
+                name: "Lbr",
+                color: "#c97c4b",
+                rating: 5,
+                age: "7 months ago",
+                text: "It was really great. The food arrived quickly and was very fresh and delicious. We had a fairly large order, and everyone enjoyed it. We'd love to order here again. The service was super friendly, especially the young lady who was very nice and polite. Hence 5 stars!"
+            },
+            {
+                name: "Natascha Kouthoofd",
+                color: "#8c6db3",
+                rating: 5,
+                age: "2 months ago",
+                text: "Dear all, we had a great night with great service and a buffet. Thanks for the good service and entertainment. Best regards, HRH Prince Andrew Kouthoofd from Indonesia."
+            }
+        ];
+
+        function renderReviews() {
+            const track = document.getElementById('reviews-track');
+            if (!track) return;
+            const cards = reviews.map(r => `
+                <article class="review-card">
+                    <header class="review-head">
+                        <div class="review-avatar" style="background-color: ${r.color}">${escapeHtml(r.name.charAt(0))}</div>
+                        <div class="review-meta">
+                            <div class="review-name">${escapeHtml(r.name)}</div>
+                            <div class="review-age">${escapeHtml(r.age)}</div>
+                        </div>
+                    </header>
+                    <div class="review-stars" aria-label="${r.rating} of 5 stars">${STAR_SVG.repeat(r.rating)}</div>
+                    <p class="review-text">${escapeHtml(r.text)}</p>
+                </article>
+            `).join('');
+            // Duplicate the card list so the marquee animation loops seamlessly.
+            track.innerHTML = cards + cards;
+        }
 
         // ─── STATE ──────────────────────────────────────────────
         let currentLang = 'de';
@@ -1319,7 +1600,7 @@
             const labelText = pick(cat.label, currentLang);
             const imageFile = categoryImages[cat.key];
             const imgHtml = imageFile
-                ? `<div class="category-image"><img src="${escapeHtml(imageFile)}" alt="${escapeHtml(labelText)}" loading="lazy" onerror="this.parentElement.style.display='none'"></div>`
+                ? `<div class="category-image"><img src="${encodeURI(imageFile)}" alt="${escapeHtml(labelText)}" loading="lazy" onerror="this.parentElement.style.display='none'"></div>`
                 : '';
 
             const headingHtml = `
@@ -1341,8 +1622,46 @@
             menuContent.innerHTML = `<div class="menu-category">${imgHtml}${headingHtml}${itemsHtml}</div>`;
         }
 
+        // ─── HEADER SHRINK ON SCROLL ────────────────────────────
+        const headerEl = document.querySelector('header');
+        const rootEl   = document.documentElement;
+
+        function setHeaderHeightVar(h) {
+            rootEl.style.setProperty('--header-height', h + 'px');
+        }
+
+        // ResizeObserver keeps --header-height accurate as the header
+        // shrinks/grows — including during the CSS size transition —
+        // so the sticky category-bar always sits flush below it.
+        if (typeof ResizeObserver !== 'undefined') {
+            new ResizeObserver(entries => {
+                setHeaderHeightVar(entries[0].contentRect.height);
+            }).observe(headerEl);
+        } else {
+            const update = () => setHeaderHeightVar(headerEl.offsetHeight);
+            window.addEventListener('resize', update);
+            update();
+        }
+
+        // Two thresholds (hysteresis) — prevents flicker when scrollY hovers
+        // near the boundary or the mobile URL bar twitches.
+        // Shrink at >100, expand only after going back below 30.
+        const SHRINK_AT  = 100;
+        const EXPAND_AT  = 30;
+        function updateHeaderScrolled() {
+            const y = window.scrollY;
+            const isScrolled = headerEl.classList.contains('scrolled');
+            if (!isScrolled && y > SHRINK_AT)      headerEl.classList.add('scrolled');
+            else if (isScrolled && y < EXPAND_AT)  headerEl.classList.remove('scrolled');
+        }
+        window.addEventListener('scroll', updateHeaderScrolled, { passive: true });
+        updateHeaderScrolled();
+
         // ─── FOOTER YEAR ────────────────────────────────────────
         document.getElementById('year').textContent = new Date().getFullYear();
+
+        // ─── INITIAL REVIEWS RENDER ─────────────────────────────
+        renderReviews();
 
         // ─── INIT ───────────────────────────────────────────────
         let saved = 'de';
